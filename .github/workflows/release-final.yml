@@ -72,7 +72,7 @@ jobs:
           UPDATE_LATEST: ${{ steps.candidate.outputs.update_latest }}
           CHART_FILE: ${{ steps.candidate.outputs.chart_file }}
         run: bash .github/scripts/publish-final.sh "chart/$CHART_FILE"
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
         with:
           cosign-release: v2.2.4
       - name: Sign the promoted references
