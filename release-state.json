@@ -936,7 +936,29 @@
           "number": 2,
           "candidateVersion": "v1.16.14-rc.2",
           "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
-          "status": "reserved"
+          "status": "publishing",
+          "binding": {
+            "image": {
+              "archiveSha256": "sha256:98436c480a782ded41b641f038224e88efecc25d85bb3416940c6c07c5610057",
+              "indexDigest": "sha256:cd5b552ac3e586be2cb30b69ccf17fa0e282df1fcb464a7e64b793749506f07a",
+              "manifestDigest": "sha256:2f36ea2627fe5830f5043396aa7d95df137a4303486403357420d8cde5a0e0b9",
+              "configDigest": "sha256:142ec2dba3b25911dec02af162d2f13e58a810795603a20164d5b3b2d9888c69",
+              "platform": "linux/amd64"
+            },
+            "testedImage": {
+              "archiveSha256": "sha256:65f9a48a74a8ab90300ece836125c3a67664e885894641c7fbacd809efad93dd",
+              "indexDigest": "sha256:2f36ea2627fe5830f5043396aa7d95df137a4303486403357420d8cde5a0e0b9",
+              "manifestDigest": "sha256:2f36ea2627fe5830f5043396aa7d95df137a4303486403357420d8cde5a0e0b9",
+              "configDigest": "sha256:142ec2dba3b25911dec02af162d2f13e58a810795603a20164d5b3b2d9888c69",
+              "platform": "linux/amd64"
+            },
+            "charts": {
+              "ror-api-1.16.14-rc.2.tgz": "sha256:8d961a6e1ce58d82b1b3b643ac6381627d46c34d48b32b9432b44db763f7a12a",
+              "ror-api-1.16.14.tgz": "sha256:b10421ccdd33380cdd71f3fa9979b8159bf51223232007aa28868233e4f8fdbd"
+            },
+            "reportDigest": "sha256:90f501a905d172186c237278199061f1281cc3fafad15b5ec60603e0011f1a64",
+            "artifactID": "16529996678"
+          }
         }
       }
     }
