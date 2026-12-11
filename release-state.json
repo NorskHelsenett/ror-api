@@ -936,7 +936,7 @@
           "number": 2,
           "candidateVersion": "v1.16.14-rc.2",
           "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
-          "status": "publishing",
+          "status": "published",
           "binding": {
             "image": {
               "archiveSha256": "sha256:98436c480a782ded41b641f038224e88efecc25d85bb3416940c6c07c5610057",
