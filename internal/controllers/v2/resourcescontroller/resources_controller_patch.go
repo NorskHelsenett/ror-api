@@ -1,7 +1,6 @@
 package resourcescontroller
 
 import (
-	"errors"
 	"maps"
 	"net/http"
 
@@ -18,17 +17,17 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 )
 
-// PatchResource a resource by uid. The body is a rorresources.ResourcePatch: it
-// carries the uid, kind and apiVersion of the resource, and only the fields it
-// sets are changed. Fields set to null are cleared; fields left out are untouched.
+// PatchResource patches one or more resources. The body is a
+// rorresources.ResourcePatchSet: each patch carries the uid, kind and
+// apiVersion of its resource, and only the fields it sets are changed. Fields
+// set to null are cleared; fields left out are untouched.
 //
-//	@Summary	Patch resource by uid
+//	@Summary	Patch resources
 //	@Schemes
-//	@Description	Partially update a resource
+//	@Description	Partially update one or more resources
 //	@Tags			resources
 //	@Accept			application/json
 //	@Produce		application/json
-//	@Param			uid		path		string	true	"UID"
 //	@Param			patch	body		rorresources.ResourcePatchSet	true	"Partial resource fields to update"
 //	@Success		200		{object}	rorresources.ResourceUpdateResults
 //	@Failure		400		{object}	responses.Cluster
@@ -43,7 +42,7 @@ func PatchResource() gin.HandlerFunc {
 		ctx, cancel := gincontext.GetRorContextFromGinContext(c)
 		defer cancel()
 
-		ctx, span := rortracer.StartSpan(ctx, "v2.resourcescontroller.PatchResource")
+		ctx, span := rortracer.StartSpan(ctx, "v2.resourcescontroller.PatchResources")
 		defer span.End()
 
 		var updates rorresources.ResourcePatchSet
@@ -93,9 +92,9 @@ func PatchResource() gin.HandlerFunc {
 	}
 }
 
-// PatchResourceByUID a resource by uid.
-// It carries the uid, kind and apiVersion of the resource, and only the fields it
-// sets are changed. Fields set to null are cleared; fields left out are untouched.
+// PatchResourceByUID patches a single resource by uid. The body carries the
+// uid, kind and apiVersion of the resource, and only the fields it sets are
+// changed. Fields set to null are cleared; fields left out are untouched.
 //
 //	@Summary	Patch resource by uid
 //	@Schemes
@@ -118,7 +117,7 @@ func PatchResourceByUID() gin.HandlerFunc {
 		ctx, cancel := gincontext.GetRorContextFromGinContext(c)
 		defer cancel()
 
-		ctx, span := rortracer.StartSpan(ctx, "v2.resourcescontroller.PatchResources")
+		ctx, span := rortracer.StartSpan(ctx, "v2.resourcescontroller.PatchResource")
 		defer span.End()
 
 		uid := c.Param("uid")
@@ -153,12 +152,6 @@ func PatchResourceByUID() gin.HandlerFunc {
 			return
 		}
 		span.AddEvent("request validated")
-
-		if update.GetUID() != uid {
-			rortracer.SpanErrorf(span, "uid mismatch")
-			responsehelper.ErrorResponse(c, http.StatusBadRequest, errors.New("resource uid must match path uid"))
-			return
-		}
 
 		result := resourcesv2service.PatchResource(ctx, uid, &update)
 
