@@ -8178,6 +8178,74 @@ const docTemplate = `{
                         }
                     }
                 }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "AccessToken": [],
+                        "ApiKey": []
+                    }
+                ],
+                "description": "Partially update one or more resources",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "resources"
+                ],
+                "summary": "Patch resources",
+                "parameters": [
+                    {
+                        "description": "Partial resource fields to update",
+                        "name": "patch",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/rorresources.ResourcePatchSet"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/rorresources.ResourceUpdateResults"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_NorskHelsenett_ror-api_internal_models_responses.Cluster"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/rorerror.ErrorData"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
             }
         },
         "/v2/resources/hashes": {
@@ -8544,7 +8612,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "object"
+                            "$ref": "#/definitions/rorresources.ResourcePatch"
                         }
                     }
                 ],
@@ -12421,6 +12489,18 @@ const docTemplate = `{
                 }
             }
         },
+        "optional.Optional-rortypes_ResourcePatchKubernetesCluster": {
+            "type": "object"
+        },
+        "optional.Optional-rortypes_ResourcePatchObjectMeta": {
+            "type": "object"
+        },
+        "optional.Optional-rortypes_ResourcePatchOrganizationalUnit": {
+            "type": "object"
+        },
+        "optional.Optional-rortypes_ResourcePatchRorMeta": {
+            "type": "object"
+        },
         "providermodels.Provider": {
             "type": "object",
             "properties": {
@@ -12603,6 +12683,15 @@ const docTemplate = `{
                 "exposedsecretreport": {
                     "$ref": "#/definitions/rortypes.ResourceExposedSecretReport"
                 },
+                "gateway": {
+                    "$ref": "#/definitions/rortypes.ResourceGateway"
+                },
+                "gatewayclass": {
+                    "$ref": "#/definitions/rortypes.ResourceGatewayClass"
+                },
+                "httproute": {
+                    "$ref": "#/definitions/rortypes.ResourceHTTPRoute"
+                },
                 "ingress": {
                     "$ref": "#/definitions/rortypes.ResourceIngress"
                 },
@@ -12708,6 +12797,45 @@ const docTemplate = `{
                 },
                 "workspace": {
                     "$ref": "#/definitions/rortypes.ResourceWorkspace"
+                }
+            }
+        },
+        "rorresources.ResourcePatch": {
+            "type": "object",
+            "properties": {
+                "apiVersion": {
+                    "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources\n+optional",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds\n+optional",
+                    "type": "string"
+                },
+                "kubernetescluster": {
+                    "$ref": "#/definitions/optional.Optional-rortypes_ResourcePatchKubernetesCluster"
+                },
+                "metadata": {
+                    "$ref": "#/definitions/optional.Optional-rortypes_ResourcePatchObjectMeta"
+                },
+                "organizationalunit": {
+                    "$ref": "#/definitions/optional.Optional-rortypes_ResourcePatchOrganizationalUnit"
+                },
+                "rormeta": {
+                    "$ref": "#/definitions/optional.Optional-rortypes_ResourcePatchRorMeta"
+                },
+                "uid": {
+                    "type": "string"
+                }
+            }
+        },
+        "rorresources.ResourcePatchSet": {
+            "type": "object",
+            "properties": {
+                "resources": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/rorresources.ResourcePatch"
+                    }
                 }
             }
         },
@@ -14300,6 +14428,39 @@ const docTemplate = `{
             "properties": {
                 "report": {
                     "$ref": "#/definitions/rortypes.ResourceVulnerabilityReportReport"
+                }
+            }
+        },
+        "rortypes.ResourceGateway": {
+            "type": "object",
+            "properties": {
+                "spec": {
+                    "$ref": "#/definitions/v1.GatewaySpec"
+                },
+                "status": {
+                    "$ref": "#/definitions/v1.GatewayStatus"
+                }
+            }
+        },
+        "rortypes.ResourceGatewayClass": {
+            "type": "object",
+            "properties": {
+                "spec": {
+                    "$ref": "#/definitions/v1.GatewayClassSpec"
+                },
+                "status": {
+                    "$ref": "#/definitions/v1.GatewayClassStatus"
+                }
+            }
+        },
+        "rortypes.ResourceHTTPRoute": {
+            "type": "object",
+            "properties": {
+                "spec": {
+                    "$ref": "#/definitions/v1.HTTPRouteSpec"
+                },
+                "status": {
+                    "$ref": "#/definitions/v1.HTTPRouteStatus"
                 }
             }
         },
@@ -17108,8 +17269,1453 @@ const docTemplate = `{
                 }
             }
         },
+        "v1.AddressType": {
+            "type": "string",
+            "enum": [
+                "IPAddress",
+                "Hostname",
+                "NamedAddress"
+            ],
+            "x-enum-varnames": [
+                "IPAddressType",
+                "HostnameAddressType",
+                "NamedAddressType"
+            ]
+        },
+        "v1.AllowedListeners": {
+            "type": "object",
+            "properties": {
+                "namespaces": {
+                    "description": "Namespaces defines which namespaces ListenerSets can be attached to this Gateway.\nThe default value is to allow no ListenerSets.\n\n+optional\n+kubebuilder:default={from: None}",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ListenerNamespaces"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.AllowedRoutes": {
+            "type": "object",
+            "properties": {
+                "kinds": {
+                    "description": "Kinds specifies the groups and kinds of Routes that are allowed to bind\nto this Gateway Listener. When unspecified or empty, the kinds of Routes\nselected are determined using the Listener protocol.\n\nA RouteGroupKind MUST correspond to kinds of Routes that are compatible\nwith the application protocol specified in the Listener's Protocol field.\nIf an implementation does not support or recognize this resource type, it\nMUST set the \"ResolvedRefs\" condition to False for this Listener with the\n\"InvalidRouteKinds\" reason.\n\nSupport: Core\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=8",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.RouteGroupKind"
+                    }
+                },
+                "namespaces": {
+                    "description": "Namespaces indicates namespaces from which Routes may be attached to this\nListener. This is restricted to the namespace of this Gateway by default.\n\nSupport: Core\n\n+optional\n+kubebuilder:default={from: Same}",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.RouteNamespaces"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.BackendObjectReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent. For example, \"gateway.networking.k8s.io\".\nWhen unspecified or empty string, core API group is inferred.\n\n+optional\n+kubebuilder:default=\"\"",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is the Kubernetes resource kind of the referent. For example\n\"Service\".\n\nDefaults to \"Service\" when not specified.\n\nExternalName services can refer to CNAME DNS records that may live\noutside of the cluster and as such are difficult to reason about in\nterms of conformance. They also may not be safe to forward to (see\nCVE-2021-25740 for more information). Implementations SHOULD NOT\nsupport ExternalName Services.\n\nSupport: Core (Services with a type other than ExternalName)\n\nSupport: Implementation-specific (Services with type ExternalName)\n\n+optional\n+kubebuilder:default=Service",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the backend. When unspecified, the local\nnamespace is inferred.\n\nNote that when a namespace different than the local namespace is specified,\na ReferenceGrant object is required in the referent namespace to allow that\nnamespace's owner to accept the reference. See the ReferenceGrant\ndocumentation for details.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                },
+                "port": {
+                    "description": "Port specifies the destination port number to use for this resource.\nPort is required when the referent is a Kubernetes Service. In this\ncase, the port number is the service port number, not the target port.\nFor other resources, destination port might be derived from the referent\nresource or this field.\n\n+optional\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.Condition": {
+            "type": "object",
+            "properties": {
+                "lastTransitionTime": {
+                    "description": "lastTransitionTime is the last time the condition transitioned from one status to another.\nThis should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.\n+required\n+kubebuilder:validation:Required\n+kubebuilder:validation:Type=string\n+kubebuilder:validation:Format=date-time\n+k8s:alpha(since: \"1.37\")=+k8s:customValidation",
+                    "type": "string"
+                },
+                "message": {
+                    "description": "message is a human readable message indicating details about the transition.\nThis may be an empty string.\n+required\n+kubebuilder:validation:Required\n+kubebuilder:validation:MaxLength=32768",
+                    "type": "string"
+                },
+                "observedGeneration": {
+                    "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date\nwith respect to the current state of the instance.\n+optional\n+kubebuilder:validation:Minimum=0\n+k8s:alpha(since: \"1.37\")=+k8s:optional\n+k8s:alpha(since: \"1.37\")=+k8s:minimum=0",
+                    "type": "integer"
+                },
+                "reason": {
+                    "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition.\nProducers of specific condition types may define expected values and meanings for this field,\nand whether the values are considered a guaranteed API.\nThe value should be a CamelCase string.\nThis field may not be empty.\n+required\n+kubebuilder:validation:Required\n+kubebuilder:validation:MaxLength=1024\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:Pattern=` + "`" + `^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$` + "`" + `\n+k8s:alpha(since: \"1.37\")=+k8s:required\n+k8s:alpha(since: \"1.37\")=+k8s:maxBytes=1024",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "status of the condition, one of True, False, Unknown.\n+required\n+kubebuilder:validation:Required\n+kubebuilder:validation:Enum=True;False;Unknown\n+k8s:alpha(since: \"1.37\")=+k8s:required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ConditionStatus"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "type of condition in CamelCase or in foo.example.com/CamelCase.\n---\nMany .condition.type values are consistent across resources like Available, but because arbitrary conditions can be\nuseful (see .node.status.conditions), the ability to deconflict is important.\nThe regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt)\n+required\n+kubebuilder:validation:Required\n+kubebuilder:validation:Pattern=` + "`" + `^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$` + "`" + `\n+kubebuilder:validation:MaxLength=316\n+k8s:alpha(since: \"1.37\")=+k8s:required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.ConditionStatus": {
+            "type": "string",
+            "enum": [
+                "True",
+                "False",
+                "Unknown"
+            ],
+            "x-enum-varnames": [
+                "ConditionTrue",
+                "ConditionFalse",
+                "ConditionUnknown"
+            ]
+        },
+        "v1.CookieConfig": {
+            "type": "object",
+            "properties": {
+                "lifetimeType": {
+                    "description": "LifetimeType specifies whether the cookie has a permanent or\nsession-based lifetime. A permanent cookie persists until its\nspecified expiry time, defined by the Expires or Max-Age cookie\nattributes, while a session cookie is deleted when the current\nsession ends.\n\nWhen set to \"Permanent\", AbsoluteTimeout indicates the\ncookie's lifetime via the Expires or Max-Age cookie attributes\nand is required.\n\nWhen set to \"Session\", AbsoluteTimeout indicates the\nabsolute lifetime of the cookie tracked by the gateway and\nis optional.\n\nDefaults to \"Session\".\n\nSupport: Core for \"Session\" type\n\nSupport: Extended for \"Permanent\" type\n\n+optional\n+kubebuilder:default=Session",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.CookieLifetimeType"
+                        }
+                    ]
+                },
+                "name": {
+                    "description": "Name defines the name of the cookie used for session persistence.\nIf not specified, a unique cookie name SHOULD be generated.\nUsers should avoid reusing cookie names to prevent unintended\nconsequences, such as rejection or unpredictable behavior.\n\n\u003cgateway:util:excludeFromCRD\u003e\nThis field is Extended because not all implementations can\ncontrol the cookie name. Implementations SHOULD support this\nfield if the underlying dataplane allows configuring the cookie\nname.\n\u003c/gateway:util:excludeFromCRD\u003e\n\nSupport: Extended\n\n+optional",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "Path defines the cookie Path attribute. When not specified,\nimplementations MUST default the cookie path to \"/\".\n\n\u003cgateway:util:excludeFromCRD\u003e\nThis field is Extended because not all dataplanes support\nconfiguring the cookie path (e.g. HAProxy hardcodes path=/).\nImplementations SHOULD support this field if the underlying\ndataplane allows setting the cookie path attribute.\n\u003c/gateway:util:excludeFromCRD\u003e\n\nSupport: Extended\n\n+optional\n+kubebuilder:default=\"/\"\n+kubebuilder:validation:MaxLength=1024",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.CookieLifetimeType": {
+            "type": "string",
+            "enum": [
+                "Session",
+                "Permanent"
+            ],
+            "x-enum-varnames": [
+                "SessionCookieLifetimeType",
+                "PermanentCookieLifetimeType"
+            ]
+        },
         "v1.FieldsV1": {
             "type": "object"
+        },
+        "v1.ForwardBodyConfig": {
+            "type": "object",
+            "properties": {
+                "maxSize": {
+                    "description": "MaxSize specifies how large in bytes the largest body that will be buffered\nand sent to the authorization server. If the body size is larger than\n` + "`" + `maxSize` + "`" + `, then the body sent to the authorization server must be\ntruncated to ` + "`" + `maxSize` + "`" + ` bytes.\n\nExperimental note: This behavior needs to be checked against\nvarious dataplanes; it may need to be changed.\nSee https://github.com/kubernetes-sigs/gateway-api/pull/4001#discussion_r2291405746\nfor more.\n\nIf 0, the body will not be sent to the authorization server.\n+optional\n+kubebuilder:validation:Minimum=0",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.Fraction": {
+            "type": "object",
+            "properties": {
+                "denominator": {
+                    "description": "+optional\n+kubebuilder:default=100\n+kubebuilder:validation:Minimum=1",
+                    "type": "integer"
+                },
+                "numerator": {
+                    "description": "+kubebuilder:validation:Minimum=0\n+required",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.FromNamespaces": {
+            "type": "string",
+            "enum": [
+                "All",
+                "Selector",
+                "Same",
+                "None"
+            ],
+            "x-enum-varnames": [
+                "NamespacesFromAll",
+                "NamespacesFromSelector",
+                "NamespacesFromSame",
+                "NamespacesFromNone"
+            ]
+        },
+        "v1.FrontendTLSConfig": {
+            "type": "object",
+            "properties": {
+                "default": {
+                    "description": "Default specifies the default client certificate validation configuration\nfor all Listeners handling HTTPS traffic, unless a per-port configuration\nis defined.\n\nsupport: Core\n\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.TLSConfig"
+                        }
+                    ]
+                },
+                "perPort": {
+                    "description": "PerPort specifies tls configuration assigned per port.\nPer port configuration is optional. Once set this configuration overrides\nthe default configuration for all Listeners handling HTTPS traffic\nthat match this port.\nEach override port requires a unique TLS configuration.\n\nsupport: Core\n\n+optional\n+listType=map\n+listMapKey=port\n+kubebuilder:validation:MaxItems=64\n+kubebuilder:validation:XValidation:message=\"Port for TLS configuration must be unique within the Gateway\",rule=\"self.all(t1, self.exists_one(t2, t1.port == t2.port))\"",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.TLSPortConfig"
+                    }
+                }
+            }
+        },
+        "v1.FrontendTLSValidation": {
+            "type": "object",
+            "properties": {
+                "caCertificateRefs": {
+                    "description": "CACertificateRefs contains one or more references to Kubernetes\nobjects that contain a PEM-encoded TLS CA certificate bundle, which\nis used as a trust anchor to validate the certificates presented by\nthe client.\n\nA CACertificateRef is invalid if:\n\n* It refers to a resource that cannot be resolved (e.g., the\n  referenced resource does not exist) or is misconfigured (e.g., a\n  ConfigMap does not contain a key named ` + "`" + `ca.crt` + "`" + `). In this case, the\n  Reason on all matching HTTPS listeners must be set to ` + "`" + `InvalidCACertificateRef` + "`" + `\n  and the Message of the Condition must indicate which reference is invalid and why.\n\n* It refers to an unknown or unsupported kind of resource. In this\n  case, the Reason on all matching HTTPS listeners must be set to\n  ` + "`" + `InvalidCACertificateKind` + "`" + ` and the Message of the Condition must explain\n  which kind of resource is unknown or unsupported.\n\n* It refers to a resource in another namespace UNLESS there is a\n  ReferenceGrant in the target namespace that allows the CA\n  certificate to be attached. If a ReferenceGrant does not allow this\n  reference, the ` + "`" + `ResolvedRefs` + "`" + ` on all matching HTTPS listeners condition\n  MUST be set with the Reason ` + "`" + `RefNotPermitted` + "`" + `.\n\n\u003cgateway:experimental:description\u003e\nFor cluster-scoped resources (such as ClusterTrustBundle), the\n` + "`" + `namespace` + "`" + ` field MUST be unset. The implementation resolves the scope\nbased on the kind.\n\u003c/gateway:experimental:description\u003e\n\nImplementations MAY choose to perform further validation of the\ncertificate content (e.g., checking expiry or enforcing specific formats).\nIn such cases, an implementation-specific Reason and Message MUST be set.\n\nIn all cases, the implementation MUST ensure that the ` + "`" + `ResolvedRefs` + "`" + `\ncondition is set to ` + "`" + `status: False` + "`" + ` on all targeted listeners (i.e.,\nlisteners serving HTTPS on a matching port). The condition MUST\ninclude a Reason and Message that indicate the cause of the error. If\nALL CACertificateRefs are invalid, the implementation MUST also ensure\nthe ` + "`" + `Accepted` + "`" + ` condition on the listener is set to ` + "`" + `status: False` + "`" + `, with\nthe Reason ` + "`" + `NoValidCACertificate` + "`" + `.\nImplementations MAY choose to support attaching multiple CA certificates\nto a listener, but this behavior is implementation-specific.\n\nSupport: Core - A single reference to a Kubernetes ConfigMap, with the\nCA certificate in a key named ` + "`" + `ca.crt` + "`" + `.\n\n\u003cgateway:experimental:description\u003e\nSupport: Extended - References to ClusterTrustBundle\n(certificates.k8s.io), with ` + "`" + `namespace` + "`" + ` unset.\n\u003c/gateway:experimental:description\u003e\n\nSupport: Implementation-specific - More than one reference, other kinds\nof resources, or a single reference that includes multiple certificates.\n\n+required\n+listType=atomic\n+kubebuilder:validation:MaxItems=16\n+kubebuilder:validation:MinItems=1\n\u003cgateway:experimental:validation:XValidation:message=\"ClusterTrustBundle references must not specify namespace\",rule=\"self.all(r, !(r.group == 'certificates.k8s.io' \u0026\u0026 r.kind == 'ClusterTrustBundle' \u0026\u0026 has(r.namespace)))\"\u003e",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.ObjectReference"
+                    }
+                },
+                "mode": {
+                    "description": "FrontendValidationMode defines the mode for validating the client certificate.\nThere are two possible modes:\n\n- AllowValidOnly: In this mode, the gateway will accept connections only if\n  the client presents a valid certificate. This certificate must successfully\n  pass validation against the CA certificates specified in ` + "`" + `CACertificateRefs` + "`" + `.\n- AllowInsecureFallback: In this mode, the gateway will accept connections\n  even if the client certificate is not presented or fails verification.\n\n  This approach delegates client authorization to the backend and introduce\n  a significant security risk. It should be used in testing environments or\n  on a temporary basis in non-testing environments.\n\nDefaults to AllowValidOnly.\n\nSupport: Core\n\n+optional\n+kubebuilder:default=AllowValidOnly",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.FrontendValidationModeType"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.FrontendValidationModeType": {
+            "type": "string",
+            "enum": [
+                "AllowValidOnly",
+                "AllowInsecureFallback"
+            ],
+            "x-enum-varnames": [
+                "AllowValidOnly",
+                "AllowInsecureFallback"
+            ]
+        },
+        "v1.GRPCAuthConfig": {
+            "type": "object",
+            "properties": {
+                "allowedHeaders": {
+                    "description": "AllowedRequestHeaders specifies what headers from the client request\nwill be sent to the authorization server.\n\nIf this list is empty, then all headers must be sent.\n\nIf the list has entries, only those entries must be sent.\n\n+optional\n+listType=set\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "v1.GatewayAddressRoutabilityType": {
+            "type": "string",
+            "enum": [
+                "",
+                "Cluster"
+            ],
+            "x-enum-varnames": [
+                "GatewayAddressRoutabilityDefault",
+                "GatewayAddressRoutabilityCluster"
+            ]
+        },
+        "v1.GatewayBackendTLS": {
+            "type": "object",
+            "properties": {
+                "clientCertificateRef": {
+                    "description": "ClientCertificateRef references an object that contains a client certificate\nand its associated private key. It can reference standard Kubernetes resources,\ni.e., Secret, or implementation-specific custom resources.\n\nA ClientCertificateRef is considered invalid if:\n\n* It refers to a resource that cannot be resolved (e.g., the referenced resource\n  does not exist) or is misconfigured (e.g., a Secret does not contain the keys\n  named ` + "`" + `tls.crt` + "`" + ` and ` + "`" + `tls.key` + "`" + `). In this case, the ` + "`" + `ResolvedRefs` + "`" + ` condition\n  on the Gateway MUST be set to False with the Reason ` + "`" + `InvalidClientCertificateRef` + "`" + `\n  and the Message of the Condition MUST indicate why the reference is invalid.\n\n* It refers to a resource in another namespace UNLESS there is a ReferenceGrant\n  in the target namespace that allows the certificate to be attached.\n  If a ReferenceGrant does not allow this reference, the ` + "`" + `ResolvedRefs` + "`" + ` condition\n  on the Gateway MUST be set to False with the Reason ` + "`" + `RefNotPermitted` + "`" + `.\n\nImplementations MAY choose to perform further validation of the certificate\ncontent (e.g., checking expiry or enforcing specific formats). In such cases,\nan implementation-specific Reason and Message MUST be set.\n\nSupport: Core - Reference to a Kubernetes TLS Secret (with the type ` + "`" + `kubernetes.io/tls` + "`" + `).\nSupport: Implementation-specific - Other resource kinds or Secrets with a\ndifferent type (e.g., ` + "`" + `Opaque` + "`" + `).\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.SecretObjectReference"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.GatewayClassSpec": {
+            "type": "object",
+            "properties": {
+                "controllerName": {
+                    "description": "ControllerName is the name of the controller that is managing Gateways of\nthis class. The value of this field MUST be a domain prefixed path.\n\nExample: \"example.net/gateway-controller\".\n\nThis field is not mutable and cannot be empty.\n\nSupport: Core\n\n+k8s:immutable\n+required",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Description helps describe a GatewayClass with more details.\n\n+kubebuilder:validation:MaxLength=64\n+optional",
+                    "type": "string"
+                },
+                "parametersRef": {
+                    "description": "ParametersRef is a reference to a resource that contains the configuration\nparameters corresponding to the GatewayClass. This is optional if the\ncontroller does not require any additional configuration.\n\nParametersRef can reference a standard Kubernetes resource, i.e. ConfigMap,\nor an implementation-specific custom resource. The resource can be\ncluster-scoped or namespace-scoped.\n\nIf the referent cannot be found, refers to an unsupported kind, or when\nthe data within that resource is malformed, the GatewayClass SHOULD be\nrejected with the \"Accepted\" status condition set to \"False\" and an\n\"InvalidParameters\" reason.\n\nA Gateway for this GatewayClass may provide its own ` + "`" + `parametersRef` + "`" + `. When both are specified,\nthe merging behavior is implementation specific.\nIt is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.\n\nSupport: Implementation-specific\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ParametersReference"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.GatewayClassStatus": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "description": "Conditions is the current status from the controller for\nthis GatewayClass.\n\nControllers should prefer to publish conditions using values\nof GatewayClassConditionType for the type of each Condition.\n\n\u003cgateway:util:excludeFromCRD\u003e\nNotes for implementors:\n\nConditions are a listType ` + "`" + `map` + "`" + `, which means that they function like a\nmap with a key of the ` + "`" + `type` + "`" + ` field _in the k8s apiserver_.\n\nThis means that implementations must obey some rules when updating this\nsection.\n\n* Implementations MUST perform a read-modify-write cycle on this field\n  before modifying it. That is, when modifying this field, implementations\n  must be confident they have fetched the most recent version of this field,\n  and ensure that changes they make are on that recent version.\n* Implementations MUST NOT remove or reorder Conditions that they are not\n  directly responsible for. For example, if an implementation sees a Condition\n  with type ` + "`" + `special.io/SomeField` + "`" + `, it MUST NOT remove, change or update that\n  Condition.\n* Implementations MUST always _merge_ changes into Conditions of the same Type,\n  rather than creating more than one Condition of the same Type.\n* Implementations MUST always update the ` + "`" + `observedGeneration` + "`" + ` field of the\n  Condition to the ` + "`" + `metadata.generation` + "`" + ` of the Gateway at the time of update creation.\n* If the ` + "`" + `observedGeneration` + "`" + ` of a Condition is _greater than_ the value the\n  implementation knows about, then it MUST NOT perform the update on that Condition,\n  but must wait for a future reconciliation and status update. (The assumption is that\n  the implementation's copy of the object is stale and an update will be re-triggered\n  if relevant.)\n\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+optional\n+listType=map\n+listMapKey=type\n+kubebuilder:validation:MaxItems=8\n+kubebuilder:default={{type: \"Accepted\", status: \"Unknown\", message: \"Waiting for controller\", reason: \"Pending\", lastTransitionTime: \"1970-01-01T00:00:00Z\"}}",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.Condition"
+                    }
+                },
+                "supportedFeatures": {
+                    "description": "SupportedFeatures is the set of features the GatewayClass support.\nIt MUST be sorted in ascending alphabetical order by the Name key.\n+optional\n+listType=map\n+listMapKey=name\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.SupportedFeature"
+                    }
+                }
+            }
+        },
+        "v1.GatewayDefaultScope": {
+            "type": "string",
+            "enum": [
+                "All",
+                "None"
+            ],
+            "x-enum-varnames": [
+                "GatewayDefaultScopeAll",
+                "GatewayDefaultScopeNone"
+            ]
+        },
+        "v1.GatewayInfrastructure": {
+            "type": "object",
+            "properties": {
+                "annotations": {
+                    "description": "Annotations that SHOULD be applied to any resources created in response to this Gateway.\n\nFor implementations creating other Kubernetes objects, this should be the ` + "`" + `metadata.annotations` + "`" + ` field on resources.\nFor other implementations, this refers to any relevant (implementation specific) \"annotations\" concepts.\n\nAn implementation may chose to add additional implementation-specific annotations as they see fit.\n\nSupport: Extended\n\n+optional\n+kubebuilder:validation:MaxProperties=16\n+kubebuilder:validation:XValidation:message=\"Annotation keys must be in the form of an optional DNS subdomain prefix followed by a required name segment of up to 63 characters.\",rule=\"self.all(key, key.matches(r\\\"\\\"\\\"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$\\\"\\\"\\\"))\"\n+kubebuilder:validation:XValidation:message=\"If specified, the annotation key's prefix must be a DNS subdomain not longer than 253 characters in total.\",rule=\"self.all(key, key.split(\\\"/\\\")[0].size() \u003c 253)\"",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "labels": {
+                    "description": "Labels that SHOULD be applied to any resources created in response to this Gateway.\n\nFor implementations creating other Kubernetes objects, this should be the ` + "`" + `metadata.labels` + "`" + ` field on resources.\nFor other implementations, this refers to any relevant (implementation specific) \"labels\" concepts.\n\nAn implementation may chose to add additional implementation-specific labels as they see fit.\n\nIf an implementation maps these labels to Pods, or any other resource that would need to be recreated when labels\nchange, it SHOULD clearly warn about this behavior in documentation.\n\nSupport: Extended\n\n+optional\n+kubebuilder:validation:MaxProperties=8\n+kubebuilder:validation:XValidation:message=\"Label keys must be in the form of an optional DNS subdomain prefix followed by a required name segment of up to 63 characters.\",rule=\"self.all(key, key.matches(r\\\"\\\"\\\"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$\\\"\\\"\\\"))\"\n+kubebuilder:validation:XValidation:message=\"If specified, the label key's prefix must be a DNS subdomain not longer than 253 characters in total.\",rule=\"self.all(key, key.split(\\\"/\\\")[0].size() \u003c 253)\"",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "parametersRef": {
+                    "description": "ParametersRef is a reference to a resource that contains the configuration\nparameters corresponding to the Gateway. This is optional if the\ncontroller does not require any additional configuration.\n\nThis follows the same semantics as GatewayClass's ` + "`" + `parametersRef` + "`" + `, but on a per-Gateway basis\n\nThe Gateway's GatewayClass may provide its own ` + "`" + `parametersRef` + "`" + `. When both are specified,\nthe merging behavior is implementation specific.\nIt is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.\n\nIf the referent cannot be found, refers to an unsupported kind, or when\nthe data within that resource is malformed, the Gateway SHOULD be\nrejected with the \"Accepted\" status condition set to \"False\" and an\n\"InvalidParameters\" reason.\n\nSupport: Implementation-specific\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LocalParametersReference"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.GatewaySpec": {
+            "type": "object",
+            "properties": {
+                "addresses": {
+                    "description": "Addresses requested for this Gateway. This is optional and behavior can\ndepend on the implementation. If a value is set in the spec and the\nrequested address is invalid or unavailable, the implementation MUST\nindicate this in an associated entry in GatewayStatus.Conditions.\n\nThe Addresses field represents a request for the address(es) on the\n\"outside of the Gateway\", that traffic bound for this Gateway will use.\nThis could be the IP address or hostname of an external load balancer or\nother networking infrastructure, or some other address that traffic will\nbe sent to.\n\nIf no Addresses are specified, the implementation MAY schedule the\nGateway in an implementation-specific manner, assigning an appropriate\nset of Addresses.\n\nThe implementation MUST bind all Listeners to every GatewayAddress that\nit assigns to the Gateway and add a corresponding entry in\nGatewayStatus.Addresses.\n\nSupport: Extended\n\n+optional\n+listType=atomic\n\u003cgateway:validateIPAddress\u003e\n+kubebuilder:validation:MaxItems=16\n+kubebuilder:validation:XValidation:message=\"IPAddress values must be unique\",rule=\"self.all(a1, a1.type == 'IPAddress' \u0026\u0026 has(a1.value) ? self.exists_one(a2, a2.type == a1.type \u0026\u0026 has(a2.value) \u0026\u0026 a2.value == a1.value) : true )\"\n+kubebuilder:validation:XValidation:message=\"Hostname values must be unique\",rule=\"self.all(a1, a1.type == 'Hostname'  \u0026\u0026 has(a1.value) ? self.exists_one(a2, a2.type == a1.type \u0026\u0026 has(a2.value) \u0026\u0026 a2.value == a1.value) : true )\"",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.GatewaySpecAddress"
+                    }
+                },
+                "allowedListeners": {
+                    "description": "AllowedListeners defines which ListenerSets can be attached to this Gateway.\nThe default value is to allow no ListenerSets.\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.AllowedListeners"
+                        }
+                    ]
+                },
+                "defaultScope": {
+                    "description": "DefaultScope, when set, configures the Gateway as a default Gateway,\nmeaning it will dynamically and implicitly have Routes (e.g. HTTPRoute)\nattached to it, according to the scope configured here.\n\nIf unset (the default) or set to None, the Gateway will not act as a\ndefault Gateway; if set, the Gateway will claim any Route with a\nmatching scope set in its UseDefaultGateway field, subject to the usual\nrules about which routes the Gateway can attach to.\n\nThink carefully before using this functionality! While the normal rules\nabout which Route can apply are still enforced, it is simply easier for\nthe wrong Route to be accidentally attached to this Gateway in this\nconfiguration. If the Gateway operator is not also the operator in\ncontrol of the scope (e.g. namespace) with tight controls and checks on\nwhat kind of workloads and Routes get added in that scope, we strongly\nrecommend not using this just because it seems convenient, and instead\nstick to direct Route attachment.\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayDefaultScope"
+                        }
+                    ]
+                },
+                "gatewayClassName": {
+                    "description": "GatewayClassName used for this Gateway. This is the name of a\nGatewayClass resource.\n+required",
+                    "type": "string"
+                },
+                "infrastructure": {
+                    "description": "Infrastructure defines infrastructure level attributes about this Gateway instance.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayInfrastructure"
+                        }
+                    ]
+                },
+                "listeners": {
+                    "description": "Listeners associated with this Gateway. Listeners define\nlogical endpoints that are bound on this Gateway's addresses.\nAt least one Listener MUST be specified.\n\n## Distinct Listeners\n\nEach Listener in a set of Listeners (for example, in a single Gateway)\nMUST be _distinct_, in that a traffic flow MUST be able to be assigned to\nexactly one listener. (This section uses \"set of Listeners\" rather than\n\"Listeners in a single Gateway\" because implementations MAY merge configuration\nfrom multiple Gateways onto a single data plane, and these rules _also_\napply in that case).\n\nPractically, this means that each listener in a set MUST have a unique\ncombination of Port, Protocol, and, if supported by the protocol, Hostname.\n\nSome combinations of port, protocol, and TLS settings are considered\nCore support and MUST be supported by implementations based on the objects\nthey support:\n\nHTTPRoute\n\n1. HTTPRoute, Port: 80, Protocol: HTTP\n2. HTTPRoute, Port: 443, Protocol: HTTPS, TLS Mode: Terminate, TLS keypair provided\n\nTLSRoute\n\n1. TLSRoute, Port: 443, Protocol: TLS, TLS Mode: Passthrough\n\n\"Distinct\" Listeners have the following property:\n\n**The implementation can match inbound requests to a single distinct\nListener**.\n\nWhen multiple Listeners share values for fields (for\nexample, two Listeners with the same Port value), the implementation\ncan match requests to only one of the Listeners using other\nListener fields.\n\nWhen multiple listeners have the same value for the Protocol field, then\neach of the Listeners with matching Protocol values MUST have different\nvalues for other fields.\n\nThe set of fields that MUST be different for a Listener differs per protocol.\nThe following rules define the rules for what fields MUST be considered for\nListeners to be distinct with each protocol currently defined in the\nGateway API spec.\n\nThe set of listeners that all share a protocol value MUST have _different_\nvalues for _at least one_ of these fields to be distinct:\n\n* **HTTP, HTTPS, TLS**: Port, Hostname\n* **TCP, UDP**: Port\n\nOne **very** important rule to call out involves what happens when an\nimplementation:\n\n* Supports TCP protocol Listeners, as well as HTTP, HTTPS, or TLS protocol\n  Listeners, and\n* sees HTTP, HTTPS, or TLS protocols with the same ` + "`" + `port` + "`" + ` as one with TCP\n  Protocol.\n\nIn this case all the Listeners that share a port with the\nTCP Listener are not distinct and so MUST NOT be accepted.\n\nIf an implementation does not support TCP Protocol Listeners, then the\nprevious rule does not apply, and the TCP Listeners SHOULD NOT be\naccepted.\n\nNote that the ` + "`" + `tls` + "`" + ` field is not used for determining if a listener is distinct, because\nListeners that _only_ differ on TLS config will still conflict in all cases.\n\n### Listeners that are distinct only by Hostname\n\nWhen the Listeners are distinct based only on Hostname, inbound request\nhostnames MUST match from the most specific to least specific Hostname\nvalues to choose the correct Listener and its associated set of Routes.\n\nExact matches MUST be processed before wildcard matches, and wildcard\nmatches MUST be processed before fallback (empty Hostname value)\nmatches. For example, ` + "`" + `\"foo.example.com\"` + "`" + ` takes precedence over\n` + "`" + `\"*.example.com\"` + "`" + `, and ` + "`" + `\"*.example.com\"` + "`" + ` takes precedence over ` + "`" + `\"\"` + "`" + `.\n\nAdditionally, if there are multiple wildcard entries, more specific\nwildcard entries must be processed before less specific wildcard entries.\nFor example, ` + "`" + `\"*.foo.example.com\"` + "`" + ` takes precedence over ` + "`" + `\"*.example.com\"` + "`" + `.\n\nThe precise definition here is that the higher the number of dots in the\nhostname to the right of the wildcard character, the higher the precedence.\n\nThe wildcard character will match any number of characters _and dots_ to\nthe left, however, so ` + "`" + `\"*.example.com\"` + "`" + ` will match both\n` + "`" + `\"foo.bar.example.com\"` + "`" + ` _and_ ` + "`" + `\"bar.example.com\"` + "`" + `.\n\n## Handling indistinct Listeners\n\nIf a set of Listeners contains Listeners that are not distinct, then those\nListeners are _Conflicted_, and the implementation MUST set the \"Conflicted\"\ncondition in the Listener Status to \"True\".\n\nThe words \"indistinct\" and \"conflicted\" are considered equivalent for the\npurpose of this documentation.\n\nImplementations MAY choose to accept a Gateway with some Conflicted\nListeners only if they only accept the partial Listener set that contains\nno Conflicted Listeners.\n\nSpecifically, an implementation MAY accept a partial Listener set subject to\nthe following rules:\n\n* The implementation MUST NOT pick one conflicting Listener as the winner.\n  ALL indistinct Listeners must not be accepted for processing.\n* At least one distinct Listener MUST be present, or else the Gateway effectively\n  contains _no_ Listeners, and must be rejected from processing as a whole.\n\nThe implementation MUST set a \"ListenersNotValid\" condition on the\nGateway Status when the Gateway contains Conflicted Listeners whether or\nnot they accept the Gateway. That Condition SHOULD clearly\nindicate in the Message which Listeners are conflicted, and which are\nAccepted. Additionally, the Listener status for those listeners SHOULD\nindicate which Listeners are conflicted and not Accepted.\n\n## General Listener behavior\n\nNote that, for all distinct Listeners, requests SHOULD match at most one Listener.\nFor example, if Listeners are defined for \"foo.example.com\" and \"*.example.com\", a\nrequest to \"foo.example.com\" SHOULD only be routed using routes attached\nto the \"foo.example.com\" Listener (and not the \"*.example.com\" Listener).\n\nIf traffic to a Gateway does not match any Listener's hostname (or if\nthe Listener does not specify a hostname and the request does not match\nany attached Route), the request MUST be rejected. The specific mechanism\nfor rejection depends on the protocol: HTTP returns a 404 status code,\nwhile gRPC returns an Unimplemented status code.\n\nThis concept is known as \"Listener Isolation\", and it is an Extended feature\nof Gateway API. Implementations that do not support Listener Isolation MUST\nclearly document this, and MUST NOT claim support for the\n` + "`" + `GatewayHTTPListenerIsolation` + "`" + ` feature.\n\nImplementations that _do_ support Listener Isolation SHOULD claim support\nfor the Extended ` + "`" + `GatewayHTTPListenerIsolation` + "`" + ` feature and pass the associated\nconformance tests.\n\n## Compatible Listeners\n\nA Gateway's Listeners are considered _compatible_ if:\n\n1. They are distinct.\n2. The implementation can serve them in compliance with the Addresses\n   requirement that all Listeners are available on all assigned\n   addresses.\n\nCompatible combinations in Extended support are expected to vary across\nimplementations. A combination that is compatible for one implementation\nmay not be compatible for another.\n\nFor example, an implementation that cannot serve both TCP and UDP listeners\non the same address, or cannot mix HTTPS and generic TLS listens on the same port\nwould not consider those cases compatible, even though they are distinct.\n\nImplementations MAY merge separate Gateways onto a single set of\nAddresses if all Listeners across all Gateways are compatible.\n\nIn a future release the MinItems=1 requirement MAY be dropped.\n\nSupport: Core\n\n+listType=map\n+listMapKey=name\n+kubebuilder:validation:MinItems=1\n+kubebuilder:validation:MaxItems=64\n+kubebuilder:validation:XValidation:message=\"tls must not be specified for protocols ['HTTP', 'TCP', 'UDP']\",rule=\"self.all(l, l.protocol in ['HTTP', 'TCP', 'UDP'] ? !has(l.tls) : true)\"\n+kubebuilder:validation:XValidation:message=\"tls mode must be Terminate for protocol HTTPS\",rule=\"self.all(l, (l.protocol == 'HTTPS' \u0026\u0026 has(l.tls)) ? (l.tls.mode == '' || l.tls.mode == 'Terminate') : true)\"\n+kubebuilder:validation:XValidation:message=\"tls mode must be set for protocol TLS\",rule=\"self.all(l, (l.protocol == 'TLS' ? has(l.tls) \u0026\u0026 has(l.tls.mode) \u0026\u0026 l.tls.mode != '' : true))\"\n+kubebuilder:validation:XValidation:message=\"hostname must not be specified for protocols ['TCP', 'UDP']\",rule=\"self.all(l, l.protocol in ['TCP', 'UDP']  ? (!has(l.hostname) || l.hostname == '') : true)\"\n+kubebuilder:validation:XValidation:message=\"Listener name must be unique within the Gateway\",rule=\"self.all(l1, self.exists_one(l2, l1.name == l2.name))\"\n+kubebuilder:validation:XValidation:message=\"Combination of port, protocol and hostname must be unique for each listener\",rule=\"self.all(l1, self.exists_one(l2, l1.port == l2.port \u0026\u0026 l1.protocol == l2.protocol \u0026\u0026 (has(l1.hostname) \u0026\u0026 has(l2.hostname) ? l1.hostname == l2.hostname : !has(l1.hostname) \u0026\u0026 !has(l2.hostname))))\"\n+required",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.Listener"
+                    }
+                },
+                "tls": {
+                    "description": "TLS specifies frontend and backend tls configuration for entire gateway.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayTLSConfig"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.GatewaySpecAddress": {
+            "type": "object",
+            "properties": {
+                "routability": {
+                    "description": "Routability specifies the requested reachability scope of this address.\nValid values are empty, ` + "`" + `Cluster` + "`" + `, or a prefixed implementation-specific value.\nThe ` + "`" + `k8s.io` + "`" + ` domain and all its subdomains are reserved.\nWhen unset or empty, this field uses the implementation's default\nroutability behavior.\n\nSupport: Extended\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayAddressRoutabilityType"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type of the address.\n\n+optional\n+kubebuilder:default=IPAddress",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.AddressType"
+                        }
+                    ]
+                },
+                "value": {
+                    "description": "When a value is unspecified, an implementation SHOULD automatically\nassign an address matching the requested type if possible.\n\nIf an implementation does not support an empty value, they MUST set the\n\"Programmed\" condition in status to False with a reason of \"AddressNotAssigned\".\n\nExamples: ` + "`" + `1.2.3.4` + "`" + `, ` + "`" + `128::1` + "`" + `, ` + "`" + `my-ip-address` + "`" + `.\n\n+optional\n+kubebuilder:validation:MaxLength=253",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.GatewayStatus": {
+            "type": "object",
+            "properties": {
+                "addresses": {
+                    "description": "Addresses lists the network addresses that have been bound to the\nGateway.\n\nThis list may differ from the addresses provided in the spec under some\nconditions:\n\n  * no addresses are specified, all addresses are dynamically assigned\n  * a combination of specified and dynamic addresses are assigned\n  * a specified address was unusable (e.g. already in use)\n\n+optional\n+listType=atomic\n\u003cgateway:validateIPAddress\u003e\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.GatewayStatusAddress"
+                    }
+                },
+                "attachedListenerSets": {
+                    "description": "AttachedListenerSets represents the total number of ListenerSets that have been\nsuccessfully attached to this Gateway.\n\nA ListenerSet is successfully attached to a Gateway when all the following conditions are met:\n- The ListenerSet is selected by the Gateway's AllowedListeners field\n- The ListenerSet has a valid ParentRef selecting the Gateway\n- The ListenerSet's status has the condition \"Accepted: true\"\n\nUses for this field include troubleshooting AttachedListenerSets attachment and\nmeasuring blast radius/impact of changes to a Gateway.\n+optional",
+                    "type": "integer"
+                },
+                "conditions": {
+                    "description": "Conditions describe the current conditions of the Gateway.\n\nImplementations should prefer to express Gateway conditions\nusing the ` + "`" + `GatewayConditionType` + "`" + ` and ` + "`" + `GatewayConditionReason` + "`" + `\nconstants so that operators and tools can converge on a common\nvocabulary to describe Gateway state.\n\nKnown condition types are:\n\n* \"Accepted\"\n* \"Programmed\"\n* \"Ready\"\n* \"AddressesAssigned\"\n\n\u003cgateway:util:excludeFromCRD\u003e\nNotes for implementors:\n\nConditions are a listType ` + "`" + `map` + "`" + `, which means that they function like a\nmap with a key of the ` + "`" + `type` + "`" + ` field _in the k8s apiserver_.\n\nThis means that implementations must obey some rules when updating this\nsection.\n\n* Implementations MUST perform a read-modify-write cycle on this field\n  before modifying it. That is, when modifying this field, implementations\n  must be confident they have fetched the most recent version of this field,\n  and ensure that changes they make are on that recent version.\n* Implementations MUST NOT remove or reorder Conditions that they are not\n  directly responsible for. For example, if an implementation sees a Condition\n  with type ` + "`" + `special.io/SomeField` + "`" + `, it MUST NOT remove, change or update that\n  Condition.\n* Implementations MUST always _merge_ changes into Conditions of the same Type,\n  rather than creating more than one Condition of the same Type.\n* Implementations MUST always update the ` + "`" + `observedGeneration` + "`" + ` field of the\n  Condition to the ` + "`" + `metadata.generation` + "`" + ` of the Gateway at the time of update creation.\n* If the ` + "`" + `observedGeneration` + "`" + ` of a Condition is _greater than_ the value the\n  implementation knows about, then it MUST NOT perform the update on that Condition,\n  but must wait for a future reconciliation and status update. (The assumption is that\n  the implementation's copy of the object is stale and an update will be re-triggered\n  if relevant.)\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+optional\n+listType=map\n+listMapKey=type\n+kubebuilder:validation:MaxItems=8\n+kubebuilder:default={{type: \"Accepted\", status: \"Unknown\", reason:\"Pending\", message:\"Waiting for controller\", lastTransitionTime: \"1970-01-01T00:00:00Z\"},{type: \"Programmed\", status: \"Unknown\", reason:\"Pending\", message:\"Waiting for controller\", lastTransitionTime: \"1970-01-01T00:00:00Z\"}}",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.Condition"
+                    }
+                },
+                "listeners": {
+                    "description": "Listeners provide status for each unique listener port defined in the Spec.\n\n+optional\n+listType=map\n+listMapKey=name\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.ListenerStatus"
+                    }
+                }
+            }
+        },
+        "v1.GatewayStatusAddress": {
+            "type": "object",
+            "properties": {
+                "routability": {
+                    "description": "Routability reports the reachability scope of this address. When empty or\nunset, this field uses the implementation's default routability behavior.\nThe ` + "`" + `k8s.io` + "`" + ` domain and all its subdomains are reserved for well-known values.\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayAddressRoutabilityType"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type of the address.\n\n+optional\n+kubebuilder:default=IPAddress",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.AddressType"
+                        }
+                    ]
+                },
+                "value": {
+                    "description": "Value of the address. The validity of the values will depend\non the type and support by the controller.\n\nExamples: ` + "`" + `1.2.3.4` + "`" + `, ` + "`" + `128::1` + "`" + `, ` + "`" + `my-ip-address` + "`" + `.\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=253\n+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.GatewayTLSConfig": {
+            "type": "object",
+            "properties": {
+                "backend": {
+                    "description": "Backend describes TLS configuration for gateway when connecting\nto backends.\n\nNote that this contains only details for the Gateway as a TLS client,\nand does _not_ imply behavior about how to choose which backend should\nget a TLS connection. That is determined by the presence of a BackendTLSPolicy.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayBackendTLS"
+                        }
+                    ]
+                },
+                "frontend": {
+                    "description": "Frontend describes TLS config when client connects to Gateway.\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.FrontendTLSConfig"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPAuthConfig": {
+            "type": "object",
+            "properties": {
+                "allowedHeaders": {
+                    "description": "AllowedRequestHeaders specifies what additional headers from the client request\nwill be sent to the authorization server.\n\nThe following headers must always be sent to the authorization server,\nregardless of this setting:\n\n* ` + "`" + `Host` + "`" + `\n* ` + "`" + `Method` + "`" + `\n* ` + "`" + `Path` + "`" + `\n* ` + "`" + `Content-Length` + "`" + `\n* ` + "`" + `Authorization` + "`" + `\n\nIf this list is empty, then only those headers must be sent.\n\nNote that ` + "`" + `Content-Length` + "`" + ` has a special behavior, in that the length\nsent must be correct for the actual request to the external authorization\nserver - that is, it must reflect the actual number of bytes sent in the\nbody of the request to the authorization server.\n\nSo if the ` + "`" + `forwardBody` + "`" + ` stanza is unset, or ` + "`" + `forwardBody.maxSize` + "`" + ` is set\nto ` + "`" + `0` + "`" + `, then ` + "`" + `Content-Length` + "`" + ` must be ` + "`" + `0` + "`" + `. If ` + "`" + `forwardBody.maxSize` + "`" + ` is set\nto anything other than ` + "`" + `0` + "`" + `, then the ` + "`" + `Content-Length` + "`" + ` of the authorization\nrequest must be set to the actual number of bytes forwarded.\n\n+optional\n+listType=set\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "allowedResponseHeaders": {
+                    "description": "AllowedResponseHeaders specifies what headers from the authorization response\nwill be copied into the request to the backend.\n\nIf this list is empty, then all headers from the authorization server\nexcept Authority or Host must be copied.\n\n+optional\n+listType=set\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "path": {
+                    "description": "Path sets the prefix that paths from the client request will have added\nwhen forwarded to the authorization server.\n\nWhen empty or unspecified, no prefix is added.\n\nValid values are the same as the \"value\" regex for path values in the ` + "`" + `match` + "`" + `\nstanza, and the validation regex will screen out invalid paths in the same way.\nEven with the validation, implementations MUST sanitize this input before using it\ndirectly.\n\n+optional\n+kubebuilder:validation:MaxLength=1024\n+kubebuilder:validation:Pattern=\"^(?:[-A-Za-z0-9/._~!$\u0026'()*+,;=:@]|[%][0-9a-fA-F]{2})+$\"",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPBackendRef": {
+            "type": "object",
+            "properties": {
+                "filters": {
+                    "description": "Filters defined at this level should be executed if and only if the\nrequest is being forwarded to the backend defined here.\n\nSupport: Implementation-specific (For broader support of filters, use the\nFilters field in HTTPRouteRule.)\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=16\n+kubebuilder:validation:XValidation:message=\"May specify either httpRouteFilterRequestRedirect or httpRouteFilterRequestRewrite, but not both\",rule=\"!(self.exists(f, f.type == 'RequestRedirect') \u0026\u0026 self.exists(f, f.type == 'URLRewrite'))\"\n+kubebuilder:validation:XValidation:message=\"CORS filter cannot be repeated\",rule=\"self.filter(f, f.type == 'CORS').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"RequestHeaderModifier filter cannot be repeated\",rule=\"self.filter(f, f.type == 'RequestHeaderModifier').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"ResponseHeaderModifier filter cannot be repeated\",rule=\"self.filter(f, f.type == 'ResponseHeaderModifier').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"RequestRedirect filter cannot be repeated\",rule=\"self.filter(f, f.type == 'RequestRedirect').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"URLRewrite filter cannot be repeated\",rule=\"self.filter(f, f.type == 'URLRewrite').size() \u003c= 1\"",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPRouteFilter"
+                    }
+                },
+                "group": {
+                    "description": "Group is the group of the referent. For example, \"gateway.networking.k8s.io\".\nWhen unspecified or empty string, core API group is inferred.\n\n+optional\n+kubebuilder:default=\"\"",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is the Kubernetes resource kind of the referent. For example\n\"Service\".\n\nDefaults to \"Service\" when not specified.\n\nExternalName services can refer to CNAME DNS records that may live\noutside of the cluster and as such are difficult to reason about in\nterms of conformance. They also may not be safe to forward to (see\nCVE-2021-25740 for more information). Implementations SHOULD NOT\nsupport ExternalName Services.\n\nSupport: Core (Services with a type other than ExternalName)\n\nSupport: Implementation-specific (Services with type ExternalName)\n\n+optional\n+kubebuilder:default=Service",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the backend. When unspecified, the local\nnamespace is inferred.\n\nNote that when a namespace different than the local namespace is specified,\na ReferenceGrant object is required in the referent namespace to allow that\nnamespace's owner to accept the reference. See the ReferenceGrant\ndocumentation for details.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                },
+                "port": {
+                    "description": "Port specifies the destination port number to use for this resource.\nPort is required when the referent is a Kubernetes Service. In this\ncase, the port number is the service port number, not the target port.\nFor other resources, destination port might be derived from the referent\nresource or this field.\n\n+optional\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535",
+                    "type": "integer"
+                },
+                "weight": {
+                    "description": "Weight specifies the proportion of requests forwarded to the referenced\nbackend. This is computed as weight/(sum of all weights in this\nBackendRefs list). For non-zero values, there may be some epsilon from\nthe exact proportion defined here depending on the precision an\nimplementation supports. Weight is not a percentage and the sum of\nweights does not need to equal 100.\n\nIf only one backend is specified and it has a weight greater than 0, 100%\nof the traffic is forwarded to that backend. If weight is set to 0, no\ntraffic should be forwarded for this entry. If unspecified, weight\ndefaults to 1.\n\nSupport for this field varies based on the context where used.\n\n+optional\n+kubebuilder:default=1\n+kubebuilder:validation:Minimum=0\n+kubebuilder:validation:Maximum=1000000",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.HTTPCORSFilter": {
+            "type": "object",
+            "properties": {
+                "allowCredentials": {
+                    "description": "AllowCredentials indicates whether the actual cross-origin request allows\nto include credentials.\n\nWhen set to true, the gateway will include the ` + "`" + `Access-Control-Allow-Credentials` + "`" + `\nresponse header with value true (case-sensitive).\n\nWhen set to false or omitted the gateway will omit the header\n` + "`" + `Access-Control-Allow-Credentials` + "`" + ` entirely (this is the standard CORS\nbehavior).\n\nSupport: Extended\n\n+optional",
+                    "type": "boolean"
+                },
+                "allowHeaders": {
+                    "description": "AllowHeaders indicates which HTTP request headers are supported for\naccessing the requested resource.\n\nHeader names are not case-sensitive.\n\nMultiple header names in the value of the ` + "`" + `Access-Control-Allow-Headers` + "`" + `\nresponse header are separated by a comma (\",\").\n\nWhen the ` + "`" + `allowHeaders` + "`" + ` field is configured with one or more headers, the\ngateway must return the ` + "`" + `Access-Control-Allow-Headers` + "`" + ` response header\nwhich value is present in the ` + "`" + `allowHeaders` + "`" + ` field.\n\nIf any header name in the ` + "`" + `Access-Control-Request-Headers` + "`" + ` request header\nis not included in the list of header names specified by the response\nheader ` + "`" + `Access-Control-Allow-Headers` + "`" + `, it will present an error on the\nclient side.\n\nIf any header name in the ` + "`" + `Access-Control-Allow-Headers` + "`" + ` response header\ndoes not recognize by the client, it will also occur an error on the\nclient side.\n\nA wildcard indicates that the requests with all HTTP headers are allowed.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowHeaders` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `false` + "`" + `, the ` + "`" + `Access-Control-Allow-Headers` + "`" + `\nresponse header may either contain the wildcard ` + "`" + `*` + "`" + ` or echo the value\nof the ` + "`" + `Access-Control-Request-Headers` + "`" + ` request header.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowHeaders` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `true` + "`" + `, the gateway must not return ` + "`" + `*` + "`" + `\nin the ` + "`" + `Access-Control-Allow-Headers` + "`" + ` response header. Instead, it must\nreturn one or more header names matching the value of the\n` + "`" + `Access-Control-Request-Headers` + "`" + ` request header.\nIf the ` + "`" + `Access-Control-Request-Headers` + "`" + ` header is not present in the\nrequest, the gateway must omit the ` + "`" + `Access-Control-Allow-Headers` + "`" + `\nresponse header.\n\nSupport: Extended\n\n+listType=set\n+kubebuilder:validation:MaxItems=64\n+kubebuilder:validation:XValidation:message=\"AllowHeaders cannot contain '*' alongside other methods\",rule=\"!('*' in self \u0026\u0026 self.size() \u003e 1)\"\n+optional",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "allowMethods": {
+                    "description": "AllowMethods indicates which HTTP methods are supported for accessing the\nrequested resource.\n\nValid values are any method defined by RFC9110, along with the special\nvalue ` + "`" + `*` + "`" + `, which represents all HTTP methods are allowed.\n\nMethod names are case-sensitive, so these values are also case-sensitive.\n(See https://www.rfc-editor.org/rfc/rfc2616#section-5.1.1)\n\nMultiple method names in the value of the ` + "`" + `Access-Control-Allow-Methods` + "`" + `\nresponse header are separated by a comma (\",\").\n\nA CORS-safelisted method is a method that is ` + "`" + `GET` + "`" + `, ` + "`" + `HEAD` + "`" + `, or ` + "`" + `POST` + "`" + `.\n(See https://fetch.spec.whatwg.org/#cors-safelisted-method) The\nCORS-safelisted methods are always allowed, regardless of whether they\nare specified in the ` + "`" + `allowMethods` + "`" + ` field.\n\nWhen the ` + "`" + `allowMethods` + "`" + ` field is configured with one or more methods, the\ngateway must return the ` + "`" + `Access-Control-Allow-Methods` + "`" + ` response header\nwhich value is present in the ` + "`" + `allowMethods` + "`" + ` field.\n\nIf the HTTP method of the ` + "`" + `Access-Control-Request-Method` + "`" + ` request header\nis not included in the list of methods specified by the response header\n` + "`" + `Access-Control-Allow-Methods` + "`" + `, it will present an error on the client\nside.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowMethods` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `false` + "`" + `, the ` + "`" + `Access-Control-Allow-Methods` + "`" + `\nresponse header may either contain the wildcard ` + "`" + `*` + "`" + ` or echo the value\nof the ` + "`" + `Access-Control-Request-Method` + "`" + ` request header.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowMethods` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `true` + "`" + `, the gateway must not return ` + "`" + `*` + "`" + `\nin the ` + "`" + `Access-Control-Allow-Methods` + "`" + ` response header. Instead, it must\nreturn a single HTTP method matching the value of the\n` + "`" + `Access-Control-Request-Method` + "`" + ` request header.\nIf the ` + "`" + `Access-Control-Request-Method` + "`" + ` header is not present in the request,\nthe gateway must omit the ` + "`" + `Access-Control-Allow-Methods` + "`" + ` response header.\n\nSupport: Extended\n\n+listType=set\n+kubebuilder:validation:MaxItems=9\n+kubebuilder:validation:XValidation:message=\"AllowMethods cannot contain '*' alongside other methods\",rule=\"!('*' in self \u0026\u0026 self.size() \u003e 1)\"\n+optional",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "allowOrigins": {
+                    "description": "AllowOrigins indicates whether the response can be shared with requested\nresource from the given ` + "`" + `Origin` + "`" + `.\n\nThe ` + "`" + `Origin` + "`" + ` consists of a scheme and a host, with an optional port, and\ntakes the form ` + "`" + `\u003cscheme\u003e://\u003chost\u003e(:\u003cport\u003e)` + "`" + `.\n\nValid values for scheme are: ` + "`" + `http` + "`" + ` and ` + "`" + `https` + "`" + `.\n\nValid values for port are any integer between 1 and 65535 (the list of\navailable TCP/UDP ports). Note that, if not included, port ` + "`" + `80` + "`" + ` is\nassumed for ` + "`" + `http` + "`" + ` scheme origins, and port ` + "`" + `443` + "`" + ` is assumed for ` + "`" + `https` + "`" + `\norigins. This may affect origin matching.\n\nThe host part of the origin may contain the wildcard character ` + "`" + `*` + "`" + `. These\nwildcard characters behave as follows:\n\n* ` + "`" + `*` + "`" + ` is a greedy match to the _left_, including any number of\n  DNS labels to the left of its position. This also means that\n  ` + "`" + `*` + "`" + ` will include any number of period ` + "`" + `.` + "`" + ` characters to the\n  left of its position.\n* A wildcard by itself matches all hosts.\n\nAn origin value that includes _only_ the ` + "`" + `*` + "`" + ` character indicates requests\nfrom all ` + "`" + `Origin` + "`" + `s are allowed.\n\nWhen the ` + "`" + `allowOrigins` + "`" + ` field is configured with multiple origins, it\nmeans the server supports clients from multiple origins. If the request\n` + "`" + `Origin` + "`" + ` matches the configured allowed origins, the gateway must return\nthe given ` + "`" + `Origin` + "`" + ` and sets value of the header\n` + "`" + `Access-Control-Allow-Origin` + "`" + ` same as the ` + "`" + `Origin` + "`" + ` header provided by the\nclient.\n\nThe status code of a successful response to a \"preflight\" request is\nalways an OK status (i.e., 204 or 200).\n\nIf the request ` + "`" + `Origin` + "`" + ` does not match the configured allowed origins,\nthe gateway returns 204/200 response but doesn't set the relevant\ncross-origin response headers. Alternatively, the gateway responds with\n403 status to the \"preflight\" request is denied, coupled with omitting\nthe CORS headers. The cross-origin request fails on the client side.\nTherefore, the client doesn't attempt the actual cross-origin request.\n\nConversely, if the request ` + "`" + `Origin` + "`" + ` matches one of the configured\nallowed origins, the gateway sets the response header\n` + "`" + `Access-Control-Allow-Origin` + "`" + ` to the same value as the ` + "`" + `Origin` + "`" + `\nheader provided by the client.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowOrigins` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `false` + "`" + `, the ` + "`" + `Access-Control-Allow-Origin` + "`" + `\nresponse header may either contain the wildcard ` + "`" + `*` + "`" + ` or echo the value\nof the ` + "`" + `Origin` + "`" + ` request header.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `allowOrigins` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `true` + "`" + `, the gateway must not return ` + "`" + `*` + "`" + `\nin the ` + "`" + `Access-Control-Allow-Origin` + "`" + ` response header. Instead, it must\nreturn a single origin matching the value of the ` + "`" + `Origin` + "`" + ` request header.\n\nSupport: Extended\n+listType=set\n+kubebuilder:validation:MaxItems=64\n+kubebuilder:validation:XValidation:message=\"AllowOrigins cannot contain '*' alongside other origins\",rule=\"!('*' in self \u0026\u0026 self.size() \u003e 1)\"\n+optional",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "exposeHeaders": {
+                    "description": "ExposeHeaders indicates which HTTP response headers can be exposed\nto client-side scripts in response to a cross-origin request.\n\nA CORS-safelisted response header is an HTTP header in a CORS response\nthat it is considered safe to expose to the client scripts.\nThe CORS-safelisted response headers include the following headers:\n` + "`" + `Cache-Control` + "`" + `\n` + "`" + `Content-Language` + "`" + `\n` + "`" + `Content-Length` + "`" + `\n` + "`" + `Content-Type` + "`" + `\n` + "`" + `Expires` + "`" + `\n` + "`" + `Last-Modified` + "`" + `\n` + "`" + `Pragma` + "`" + `\n(See https://fetch.spec.whatwg.org/#cors-safelisted-response-header-name)\nThe CORS-safelisted response headers are exposed to client by default.\n\nWhen an HTTP header name is specified using the ` + "`" + `exposeHeaders` + "`" + ` field,\nthis additional header will be exposed as part of the response to the\nclient.\n\nHeader names are not case-sensitive.\n\nMultiple header names in the value of the ` + "`" + `Access-Control-Expose-Headers` + "`" + `\nresponse header are separated by a comma (\",\").\n\nA wildcard indicates that the responses with all HTTP headers are exposed\nto clients.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `exposeHeaders` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `false` + "`" + `, the ` + "`" + `Access-Control-Expose-Headers` + "`" + `\nresponse header can contain the wildcard ` + "`" + `*` + "`" + `.\n\nIf the configuration contains the wildcard ` + "`" + `*` + "`" + ` in ` + "`" + `exposeHeaders` + "`" + ` and\n` + "`" + `allowCredentials` + "`" + ` is set to ` + "`" + `true` + "`" + `, the gateway cannot use the ` + "`" + `*` + "`" + `\nin the ` + "`" + `Access-Control-Expose-Headers` + "`" + ` response header.\n\nSupport: Extended\n\n+optional\n+listType=set\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "maxAge": {
+                    "description": "MaxAge indicates the duration (in seconds) for the client to cache the\nresults of a \"preflight\" request.\n\nThe information provided by the ` + "`" + `Access-Control-Allow-Methods` + "`" + ` and\n` + "`" + `Access-Control-Allow-Headers` + "`" + ` response headers can be cached by the\nclient until the time specified by ` + "`" + `Access-Control-Max-Age` + "`" + ` elapses.\n\nThe default value of ` + "`" + `Access-Control-Max-Age` + "`" + ` response header is 5\n(seconds).\n\nWhen the ` + "`" + `MaxAge` + "`" + ` field is unspecified, the gateway sets the response\nheader \"Access-Control-Max-Age: 5\" by default.\n\n+optional\n+kubebuilder:default=5\n+kubebuilder:validation:Minimum=1",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.HTTPExternalAuthFilter": {
+            "type": "object",
+            "properties": {
+                "backendRef": {
+                    "description": "BackendRef is a reference to a backend to send authorization\nrequests to.\n\nThe backend must speak the selected protocol (GRPC or HTTP) on the\nreferenced port.\n\nIf the backend service requires TLS, use BackendTLSPolicy to tell the\nimplementation to supply the TLS details to be used to connect to that\nbackend.\n\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.BackendObjectReference"
+                        }
+                    ]
+                },
+                "forwardBody": {
+                    "description": "ForwardBody controls if requests to the authorization server should include\nthe body of the client request; and if so, how big that body is allowed\nto be.\n\nIt is expected that implementations will buffer the request body up to\n` + "`" + `forwardBody.maxSize` + "`" + ` bytes. Bodies over that size must be rejected with a\n4xx series error (413 or 403 are common examples), and fail processing\nof the filter.\n\nIf unset, or ` + "`" + `forwardBody.maxSize` + "`" + ` is set to ` + "`" + `0` + "`" + `, then the body will not\nbe forwarded.\n\nFeature Name: HTTPRouteExternalAuthForwardBody\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ForwardBodyConfig"
+                        }
+                    ]
+                },
+                "grpc": {
+                    "description": "GRPCAuthConfig contains configuration for communication with ext_authz\nprotocol-speaking backends.\n\nIf unset, implementations must assume the default behavior for each\nincluded field is intended.\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GRPCAuthConfig"
+                        }
+                    ]
+                },
+                "http": {
+                    "description": "HTTPAuthConfig contains configuration for communication with HTTP-speaking\nbackends.\n\nIf unset, implementations must assume the default behavior for each\nincluded field is intended.\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPAuthConfig"
+                        }
+                    ]
+                },
+                "protocol": {
+                    "description": "ExternalAuthProtocol describes which protocol to use when communicating with an\next_authz authorization server.\n\nWhen this is set to GRPC, each backend must use the Envoy ext_authz protocol\non the port specified in ` + "`" + `backendRefs` + "`" + `. Requests and responses are defined\nin the protobufs explained at:\nhttps://www.envoyproxy.io/docs/envoy/latest/api-v3/service/auth/v3/external_auth.proto\n\nWhen this is set to HTTP, each backend must respond with a ` + "`" + `200` + "`" + ` status\ncode in on a successful authorization. Any other code is considered\nan authorization failure.\n\nFeature Names:\nGRPC Support - HTTPRouteExternalAuthGRPC\nHTTP Support - HTTPRouteExternalAuthHTTP\n\n+unionDiscriminator\n+required\n+kubebuilder:validation:Enum=HTTP;GRPC",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRouteExternalAuthProtocol"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPHeader": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Name is the name of the HTTP Header to be matched. Name matching MUST be\ncase-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).\n\nIf multiple entries specify equivalent header names, the first entry with\nan equivalent name MUST be considered for a match. Subsequent entries\nwith an equivalent header name MUST be ignored. Due to the\ncase-insensitivity of header names, \"foo\" and \"Foo\" are considered\nequivalent.\n+required",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Value is the value of HTTP Header to be matched.\n\u003cgateway:experimental:description\u003e\nMust consist of printable US-ASCII characters, optionally separated\nby single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2\n\u003c/gateway:experimental:description\u003e\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=4096\n+required\n\u003cgateway:experimental:validation:Pattern=` + "`" + `^[!-~]+([\\t ]?[!-~]+)*$` + "`" + `\u003e",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPHeaderFilter": {
+            "type": "object",
+            "properties": {
+                "add": {
+                    "description": "Add adds the given header(s) (name, value) to the request\nbefore the action. It appends to any existing values associated\nwith the header name.\n\nInput:\n  GET /foo HTTP/1.1\n  my-header: foo\n\nConfig:\n  add:\n  - name: \"my-header\"\n    value: \"bar,baz\"\n\nOutput:\n  GET /foo HTTP/1.1\n  my-header: foo,bar,baz\n\n+optional\n+listType=map\n+listMapKey=name\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPHeader"
+                    }
+                },
+                "remove": {
+                    "description": "Remove the given header(s) from the HTTP request before the action. The\nvalue of Remove is a list of HTTP header names. Note that the header\nnames are case-insensitive (see\nhttps://datatracker.ietf.org/doc/html/rfc2616#section-4.2).\n\nInput:\n  GET /foo HTTP/1.1\n  my-header1: foo\n  my-header2: bar\n  my-header3: baz\n\nConfig:\n  remove: [\"my-header1\", \"my-header3\"]\n\nOutput:\n  GET /foo HTTP/1.1\n  my-header2: bar\n\n+optional\n+listType=set\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "set": {
+                    "description": "Set overwrites the request with the given header (name, value)\nbefore the action.\n\nInput:\n  GET /foo HTTP/1.1\n  my-header: foo\n\nConfig:\n  set:\n  - name: \"my-header\"\n    value: \"bar\"\n\nOutput:\n  GET /foo HTTP/1.1\n  my-header: bar\n\n+optional\n+listType=map\n+listMapKey=name\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPHeader"
+                    }
+                }
+            }
+        },
+        "v1.HTTPHeaderMatch": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Name is the name of the HTTP Header to be matched. Name matching MUST be\ncase-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).\n\nIf multiple entries specify equivalent header names, only the first\nentry with an equivalent name MUST be considered for a match. Subsequent\nentries with an equivalent header name MUST be ignored. Due to the\ncase-insensitivity of header names, \"foo\" and \"Foo\" are considered\nequivalent.\n\nWhen a header is repeated in an HTTP request, it is\nimplementation-specific behavior as to how this is represented.\nGenerally, proxies should follow the guidance from the RFC:\nhttps://www.rfc-editor.org/rfc/rfc7230.html#section-3.2.2 regarding\nprocessing a repeated header, with special handling for \"Set-Cookie\".\n+required",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Type specifies how to match against the value of the header.\n\nSupport: Core (Exact)\n\nSupport: Implementation-specific (RegularExpression)\n\nSince RegularExpression HeaderMatchType has implementation-specific\nconformance, implementations can support POSIX, PCRE or any other dialects\nof regular expressions. Please read the implementation's documentation to\ndetermine the supported dialect.\n\n+optional\n+kubebuilder:default=Exact",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HeaderMatchType"
+                        }
+                    ]
+                },
+                "value": {
+                    "description": "Value is the value of HTTP Header to be matched.\n\u003cgateway:experimental:description\u003e\nMust consist of printable US-ASCII characters, optionally separated\nby single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2\n\u003c/gateway:experimental:description\u003e\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=4096\n+required\n\u003cgateway:experimental:validation:Pattern=` + "`" + `^[!-~]+([\\t ]?[!-~]+)*$` + "`" + `\u003e",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPMethod": {
+            "type": "string",
+            "enum": [
+                "GET",
+                "HEAD",
+                "POST",
+                "PUT",
+                "DELETE",
+                "CONNECT",
+                "OPTIONS",
+                "TRACE",
+                "PATCH"
+            ],
+            "x-enum-varnames": [
+                "HTTPMethodGet",
+                "HTTPMethodHead",
+                "HTTPMethodPost",
+                "HTTPMethodPut",
+                "HTTPMethodDelete",
+                "HTTPMethodConnect",
+                "HTTPMethodOptions",
+                "HTTPMethodTrace",
+                "HTTPMethodPatch"
+            ]
+        },
+        "v1.HTTPPathMatch": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "description": "Type specifies how to match against the path Value.\n\nSupport: Core (Exact, PathPrefix)\n\nSupport: Implementation-specific (RegularExpression)\n\n+optional\n+kubebuilder:default=PathPrefix",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.PathMatchType"
+                        }
+                    ]
+                },
+                "value": {
+                    "description": "Value of the HTTP path to match against.\n\n+optional\n+kubebuilder:default=\"/\"\n+kubebuilder:validation:MaxLength=1024",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPPathModifier": {
+            "type": "object",
+            "properties": {
+                "replaceFullPath": {
+                    "description": "ReplaceFullPath specifies the value with which to replace the full path\nof a request during a rewrite or redirect.\n\n+kubebuilder:validation:MaxLength=1024\n+optional",
+                    "type": "string"
+                },
+                "replacePrefixMatch": {
+                    "description": "ReplacePrefixMatch specifies the value with which to replace the prefix\nmatch of a request during a rewrite or redirect. For example, a request\nto \"/foo/bar\" with a prefix match of \"/foo\" and a ReplacePrefixMatch\nof \"/xyz\" would be modified to \"/xyz/bar\".\n\nNote that this matches the behavior of the PathPrefix match type. This\nmatches full path elements. A path element refers to the list of labels\nin the path split by the ` + "`" + `/` + "`" + ` separator. When specified, a trailing ` + "`" + `/` + "`" + ` is\nignored. For example, the paths ` + "`" + `/abc` + "`" + `, ` + "`" + `/abc/` + "`" + `, and ` + "`" + `/abc/def` + "`" + ` would all\nmatch the prefix ` + "`" + `/abc` + "`" + `, but the path ` + "`" + `/abcd` + "`" + ` would not.\n\nReplacePrefixMatch is only compatible with a ` + "`" + `PathPrefix` + "`" + ` HTTPRouteMatch.\nUsing any other HTTPRouteMatch type on the same HTTPRouteRule will result in\nthe implementation setting the Accepted Condition for the Route to ` + "`" + `status: False` + "`" + `.\n\nRequest Path | Prefix Match | Replace Prefix | Modified Path\n-------------|--------------|----------------|----------\n/foo/bar     | /foo         | /xyz           | /xyz/bar\n/foo/bar     | /foo         | /xyz/          | /xyz/bar\n/foo/bar     | /foo/        | /xyz           | /xyz/bar\n/foo/bar     | /foo/        | /xyz/          | /xyz/bar\n/foo         | /foo         | /xyz           | /xyz\n/foo/        | /foo         | /xyz           | /xyz/\n/foo/bar     | /foo         | \u003cempty string\u003e | /bar\n/foo/        | /foo         | \u003cempty string\u003e | /\n/foo         | /foo         | \u003cempty string\u003e | /\n/foo/        | /foo         | /              | /\n/foo         | /foo         | /              | /\n\n+kubebuilder:validation:MaxLength=1024\n+optional",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Type defines the type of path modifier. Additional types may be\nadded in a future release of the API.\n\nNote that values may be added to this enum, implementations\nmust ensure that unknown values will not cause a crash.\n\nUnknown values here must result in the implementation setting the\nAccepted Condition for the Route to ` + "`" + `status: False` + "`" + `, with a\nReason of ` + "`" + `UnsupportedValue` + "`" + `.\n\n+kubebuilder:validation:Enum=ReplaceFullPath;ReplacePrefixMatch\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPPathModifierType"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPPathModifierType": {
+            "type": "string",
+            "enum": [
+                "ReplaceFullPath",
+                "ReplacePrefixMatch"
+            ],
+            "x-enum-varnames": [
+                "FullPathHTTPPathModifier",
+                "PrefixMatchHTTPPathModifier"
+            ]
+        },
+        "v1.HTTPQueryParamMatch": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Name is the name of the HTTP query param to be matched. This must be an\nexact string match. (See\nhttps://tools.ietf.org/html/rfc7230#section-2.7.3).\n\nIf multiple entries specify equivalent query param names, only the first\nentry with an equivalent name MUST be considered for a match. Subsequent\nentries with an equivalent query param name MUST be ignored.\n\nIf a query param is repeated in an HTTP request, the behavior is\npurposely left undefined, since different data planes have different\ncapabilities. However, it is *recommended* that implementations should\nmatch against the first value of the param if the data plane supports it,\nas this behavior is expected in other load balancing contexts outside of\nthe Gateway API.\n\nUsers SHOULD NOT route traffic based on repeated query params to guard\nthemselves against potential differences in the implementations.\n+required",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Type specifies how to match against the value of the query parameter.\n\nSupport: Extended (Exact)\n\nSupport: Implementation-specific (RegularExpression)\n\nSince RegularExpression QueryParamMatchType has Implementation-specific\nconformance, implementations can support POSIX, PCRE or any other\ndialects of regular expressions. Please read the implementation's\ndocumentation to determine the supported dialect.\n\n+optional\n+kubebuilder:default=Exact",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.QueryParamMatchType"
+                        }
+                    ]
+                },
+                "value": {
+                    "description": "Value is the value of HTTP query param to be matched.\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=1024\n+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPRequestMirrorFilter": {
+            "type": "object",
+            "properties": {
+                "backendRef": {
+                    "description": "BackendRef references a resource where mirrored requests are sent.\n\nMirrored requests must be sent only to a single destination endpoint\nwithin this BackendRef, irrespective of how many endpoints are present\nwithin this BackendRef.\n\nIf the referent cannot be found, this BackendRef is invalid and must be\ndropped from the Gateway. The controller must ensure the \"ResolvedRefs\"\ncondition on the Route status is set to ` + "`" + `status: False` + "`" + ` and not configure\nthis backend in the underlying implementation.\n\nIf there is a cross-namespace reference to an *existing* object\nthat is not allowed by a ReferenceGrant, the controller must ensure the\n\"ResolvedRefs\"  condition on the Route is set to ` + "`" + `status: False` + "`" + `,\nwith the \"RefNotPermitted\" reason and not configure this backend in the\nunderlying implementation.\n\nIn either error case, the Message of the ` + "`" + `ResolvedRefs` + "`" + ` Condition\nshould be used to provide more detail about the problem.\n\nSupport: Extended for Kubernetes Service\n\nSupport: Implementation-specific for any other resource\n\nIf the backend service requires TLS, use BackendTLSPolicy to tell the\nimplementation to supply the TLS details to be used to connect to that\nbackend.\n\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.BackendObjectReference"
+                        }
+                    ]
+                },
+                "fraction": {
+                    "description": "Fraction represents the fraction of requests that should be\nmirrored to BackendRef.\n\nOnly one of Fraction or Percent may be specified. If neither field\nis specified, 100% of requests will be mirrored.\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.Fraction"
+                        }
+                    ]
+                },
+                "percent": {
+                    "description": "Percent represents the percentage of requests that should be\nmirrored to BackendRef. Its minimum value is 0 (indicating 0% of\nrequests) and its maximum value is 100 (indicating 100% of requests).\n\nOnly one of Fraction or Percent may be specified. If neither field\nis specified, 100% of requests will be mirrored.\n\n+optional\n+kubebuilder:validation:Minimum=0\n+kubebuilder:validation:Maximum=100",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.HTTPRequestRedirectFilter": {
+            "type": "object",
+            "properties": {
+                "hostname": {
+                    "description": "Hostname is the hostname to be used in the value of the ` + "`" + `Location` + "`" + `\nheader in the response.\nWhen empty, the hostname in the ` + "`" + `Host` + "`" + ` header of the request is used.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "Path defines parameters used to modify the path of the incoming request.\nThe modified path is then used to construct the ` + "`" + `Location` + "`" + ` header. When\nempty, the request path is used as-is.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPPathModifier"
+                        }
+                    ]
+                },
+                "port": {
+                    "description": "Port is the port to be used in the value of the ` + "`" + `Location` + "`" + `\nheader in the response.\n\nIf no port is specified, the redirect port MUST be derived using the\nfollowing rules:\n\n* If redirect scheme is not-empty, the redirect port MUST be the well-known\n  port associated with the redirect scheme. Specifically \"http\" to port 80\n  and \"https\" to port 443. If the redirect scheme does not have a\n  well-known port, the listener port of the Gateway SHOULD be used.\n* If redirect scheme is empty, the redirect port MUST be the Gateway\n  Listener port.\n\nImplementations SHOULD NOT add the port number in the 'Location'\nheader in the following cases:\n\n* A Location header that will use HTTP (whether that is determined via\n  the Listener protocol or the Scheme field) _and_ use port 80.\n* A Location header that will use HTTPS (whether that is determined via\n  the Listener protocol or the Scheme field) _and_ use port 443.\n\nSupport: Extended\n\n+optional\n\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535",
+                    "type": "integer"
+                },
+                "scheme": {
+                    "description": "Scheme is the scheme to be used in the value of the ` + "`" + `Location` + "`" + ` header in\nthe response. When empty, the scheme of the request is used.\n\nScheme redirects can affect the port of the redirect, for more information,\nrefer to the documentation for the port field of this filter.\n\nNote that values may be added to this enum, implementations\nmust ensure that unknown values will not cause a crash.\n\nUnknown values here must result in the implementation setting the\nAccepted Condition for the Route to ` + "`" + `status: False` + "`" + `, with a\nReason of ` + "`" + `UnsupportedValue` + "`" + `.\n\nSupport: Extended\n\n+optional\n+kubebuilder:validation:Enum=http;https",
+                    "type": "string"
+                },
+                "statusCode": {
+                    "description": "StatusCode is the HTTP status code to be used in response.\n\nNote that values may be added to this enum, implementations\nmust ensure that unknown values will not cause a crash.\n\nUnknown values here must result in the implementation setting the\nAccepted Condition for the Route to ` + "`" + `status: False` + "`" + `, with a\nReason of ` + "`" + `UnsupportedValue` + "`" + `.\n\nSupport: statusCode 301 and 302 are Core; all others are Extended.\n\n\u003cgateway:util:excludeFromCRD\u003e\nExtended codes have their own features:\n  HTTPRoute303RedirectStatusCode,\n  HTTPRoute307RedirectStatusCode, and\n  HTTPRoute308RedirectStatusCode\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+optional\n+kubebuilder:default=302\n+kubebuilder:validation:Enum=301;302;303;307;308",
+                    "type": "integer"
+                }
+            }
+        },
+        "v1.HTTPRouteExternalAuthProtocol": {
+            "type": "string",
+            "enum": [
+                "GRPC",
+                "HTTP"
+            ],
+            "x-enum-varnames": [
+                "HTTPRouteExternalAuthGRPCProtocol",
+                "HTTPRouteExternalAuthHTTPProtocol"
+            ]
+        },
+        "v1.HTTPRouteFilter": {
+            "type": "object",
+            "properties": {
+                "cors": {
+                    "description": "CORS defines a schema for a filter that responds to the\ncross-origin request based on HTTP response header.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPCORSFilter"
+                        }
+                    ]
+                },
+                "extensionRef": {
+                    "description": "ExtensionRef is an optional, implementation-specific extension to the\n\"filter\" behavior.  For example, resource \"myroutefilter\" in group\n\"networking.example.net\"). ExtensionRef MUST NOT be used for core and\nextended filters.\n\nThis filter can be used multiple times within the same rule.\n\nSupport: Implementation-specific\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LocalObjectReference"
+                        }
+                    ]
+                },
+                "externalAuth": {
+                    "description": "ExternalAuth configures settings related to sending request details\nto an external auth service. The external service MUST authenticate\nthe request, and MAY authorize the request as well.\n\nIf there is any problem communicating with the external service,\nthis filter MUST fail closed.\n\nSupport: Extended\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPExternalAuthFilter"
+                        }
+                    ]
+                },
+                "requestHeaderModifier": {
+                    "description": "RequestHeaderModifier defines a schema for a filter that modifies request\nheaders.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPHeaderFilter"
+                        }
+                    ]
+                },
+                "requestMirror": {
+                    "description": "RequestMirror defines a schema for a filter that mirrors requests.\nRequests are sent to the specified destination, but responses from\nthat destination are ignored.\n\nThis filter can be used multiple times within the same rule. Note that\nnot all implementations will be able to support mirroring to multiple\nbackends.\n\nSupport: Extended\n\n+optional\n\n+kubebuilder:validation:XValidation:message=\"Only one of percent or fraction may be specified in HTTPRequestMirrorFilter\",rule=\"!(has(self.percent) \u0026\u0026 has(self.fraction))\"",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRequestMirrorFilter"
+                        }
+                    ]
+                },
+                "requestRedirect": {
+                    "description": "RequestRedirect defines a schema for a filter that responds to the\nrequest with an HTTP redirection.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRequestRedirectFilter"
+                        }
+                    ]
+                },
+                "responseHeaderModifier": {
+                    "description": "ResponseHeaderModifier defines a schema for a filter that modifies response\nheaders.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPHeaderFilter"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type identifies the type of filter to apply. As with other API fields,\ntypes are classified into three conformance levels:\n\n- Core: Filter types and their corresponding configuration defined by\n  \"Support: Core\" in this package, e.g. \"RequestHeaderModifier\". All\n  implementations must support core filters.\n\n- Extended: Filter types and their corresponding configuration defined by\n  \"Support: Extended\" in this package, e.g. \"RequestMirror\". Implementers\n  are encouraged to support extended filters.\n\n- Implementation-specific: Filters that are defined and supported by\n  specific vendors.\n  In the future, filters showing convergence in behavior across multiple\n  implementations will be considered for inclusion in extended or core\n  conformance levels. Filter-specific configuration for such filters\n  is specified using the ExtensionRef field. ` + "`" + `Type` + "`" + ` should be set to\n  \"ExtensionRef\" for custom filters.\n\nImplementers are encouraged to define custom implementation types to\nextend the core API with implementation-specific behavior.\n\nIf a reference to a custom filter type cannot be resolved, the filter\nMUST NOT be skipped. Instead, requests that would have been processed by\nthat filter MUST receive a HTTP error response.\n\nNote that values may be added to this enum, implementations\nmust ensure that unknown values will not cause a crash.\n\nUnknown values here must result in the implementation setting the\nAccepted Condition for the Route to ` + "`" + `status: False` + "`" + `, with a\nReason of ` + "`" + `UnsupportedValue` + "`" + `.\n\n+unionDiscriminator\n+kubebuilder:validation:Enum=RequestHeaderModifier;ResponseHeaderModifier;RequestMirror;RequestRedirect;URLRewrite;ExtensionRef;CORS\n\u003cgateway:experimental:validation:Enum=RequestHeaderModifier;ResponseHeaderModifier;RequestMirror;RequestRedirect;URLRewrite;ExtensionRef;CORS;ExternalAuth\u003e\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRouteFilterType"
+                        }
+                    ]
+                },
+                "urlRewrite": {
+                    "description": "URLRewrite defines a schema for a filter that modifies a request during forwarding.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPURLRewriteFilter"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPRouteFilterType": {
+            "type": "string",
+            "enum": [
+                "RequestHeaderModifier",
+                "ResponseHeaderModifier",
+                "RequestRedirect",
+                "URLRewrite",
+                "RequestMirror",
+                "CORS",
+                "ExternalAuth",
+                "ExtensionRef"
+            ],
+            "x-enum-varnames": [
+                "HTTPRouteFilterRequestHeaderModifier",
+                "HTTPRouteFilterResponseHeaderModifier",
+                "HTTPRouteFilterRequestRedirect",
+                "HTTPRouteFilterURLRewrite",
+                "HTTPRouteFilterRequestMirror",
+                "HTTPRouteFilterCORS",
+                "HTTPRouteFilterExternalAuth",
+                "HTTPRouteFilterExtensionRef"
+            ]
+        },
+        "v1.HTTPRouteMatch": {
+            "type": "object",
+            "properties": {
+                "headers": {
+                    "description": "Headers specifies HTTP request header matchers. Multiple match values are\nANDed together, meaning, a request must match all the specified headers\nto select the route.\n\n+listType=map\n+listMapKey=name\n+optional\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPHeaderMatch"
+                    }
+                },
+                "method": {
+                    "description": "Method specifies HTTP method matcher.\nWhen specified, this route will be matched only if the request has the\nspecified method.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPMethod"
+                        }
+                    ]
+                },
+                "path": {
+                    "description": "Path specifies a HTTP request path matcher. If this field is not\nspecified, a default prefix match on the \"/\" path is provided.\n\n+optional\n+kubebuilder:default={type: \"PathPrefix\", value: \"/\"}",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPPathMatch"
+                        }
+                    ]
+                },
+                "queryParams": {
+                    "description": "QueryParams specifies HTTP query parameter matchers. Multiple match\nvalues are ANDed together, meaning, a request must match all the\nspecified query parameters to select the route.\n\nSupport: Extended\n\n+listType=map\n+listMapKey=name\n+optional\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPQueryParamMatch"
+                    }
+                }
+            }
+        },
+        "v1.HTTPRouteRetry": {
+            "type": "object",
+            "properties": {
+                "attempts": {
+                    "description": "Attempts specifies the maximum number of times an individual request\nfrom the Gateway to a backend should be retried in addition to the\ninitial request.\n\nIf the maximum number of retries has been attempted without a successful\nresponse from the backend, the Gateway MUST return an error.\n\nAn explicit zero value MUST disable retries.\n\nSupport: Extended\n\n+optional\n+kubebuilder:default=1\n+kubebuilder:validation:Minimum:=0",
+                    "type": "integer"
+                },
+                "backoff": {
+                    "description": "Backoff specifies the base interval for a backoff strategy between\nretry attempts and is represented in Gateway API Duration formatting.\nThe duration a Gateway waits before a retry attempt is determined\nby the base interval and the implementation's retry strategy.\n\nImplementations MAY add random jitter and MAY cap the delay at an\nimplementation-defined maximum, which SHOULD NOT be less than the base\ninterval. The precise backoff curve and jitter calculation are\nimplementation-specific and not exposed in the Gateway API specification.\nImplementations typically apply exponential backoff with jitter to\nmitigate thundering-herd issues.\n\nIf a Request timeout (` + "`" + `rules[].timeouts.request` + "`" + `) is configured on the\nroute, the entire duration of the initial request and any retry attempts\nMUST not exceed the Request timeout duration. If any retry attempts are\nstill in progress when the Request timeout duration has been reached,\nthese SHOULD be canceled if possible and the Gateway MUST immediately\nreturn a timeout error.\n\nIf a BackendRequest timeout (` + "`" + `rules[].timeouts.backendRequest` + "`" + `) is\nconfigured on the route, any retry attempts which reach the configured\nBackendRequest timeout duration without a response SHOULD be canceled if\npossible and the Gateway SHOULD schedule the next retry attempt according\nto the configured backoff.\n\nIf a BackendRequest timeout is _not_ configured on the route, retry\nattempts MAY time out after an implementation default duration, or MAY\nremain pending until a configured Request timeout or implementation\ndefault duration for total request time is reached.\n\nWhen this field is unspecified, the backoff strategy and base interval\nare implementation-specific.\n\nImplementations which retry immediately with no backoff MUST NOT advertise\nsupport for this field and MUST set the Accepted Condition for the Route\nto ` + "`" + `status: False` + "`" + ` with a Reason of ` + "`" + `UnsupportedValue` + "`" + ` when this field is\nset.\n\nSupport: Implementation-specific\n\n+optional",
+                    "type": "string"
+                },
+                "codes": {
+                    "description": "Codes defines the HTTP response status codes for which a backend request\nshould be retried.\n\nSupport: Extended\n\n+optional\n+listType=set",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "v1.HTTPRouteRule": {
+            "type": "object",
+            "properties": {
+                "backendRefs": {
+                    "description": "BackendRefs defines the backend(s) where matching requests should be\nsent.\n\nFailure behavior here depends on how many BackendRefs are specified and\nhow many are invalid.\n\nIf *all* entries in BackendRefs are invalid, and there are also no filters\nspecified in this route rule, *all* traffic which matches this rule MUST\nreceive a 500 status code.\n\nSee the HTTPBackendRef definition for the rules about what makes a single\nHTTPBackendRef invalid.\n\nWhen a HTTPBackendRef is invalid, 500 status codes MUST be returned for\nrequests that would have otherwise been routed to an invalid backend. If\nmultiple backends are specified, and some are invalid, the proportion of\nrequests that would otherwise have been routed to an invalid backend\nMUST receive a 500 status code.\n\nFor example, if two backends are specified with equal weights, and one is\ninvalid, 50 percent of traffic must receive a 500. Implementations may\nchoose how that 50 percent is determined.\n\nWhen a HTTPBackendRef refers to a Service that has no ready endpoints,\nimplementations SHOULD return a 503 for requests to that backend instead.\nIf an implementation chooses to do this, all of the above rules for 500 responses\nMUST also apply for responses that return a 503.\n\nSupport: Core for Kubernetes Service\n\nSupport: Extended for Kubernetes ServiceImport\n\nSupport: Implementation-specific for any other resource\n\nSupport for weight: Core\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPBackendRef"
+                    }
+                },
+                "filters": {
+                    "description": "Filters define the filters that are applied to requests that match\nthis rule.\n\nWherever possible, implementations SHOULD implement filters in the order\nthey are specified.\n\nImplementations MAY choose to implement this ordering strictly, rejecting\nany combination or order of filters that cannot be supported. If implementations\nchoose a strict interpretation of filter ordering, they MUST clearly document\nthat behavior.\n\nTo reject an invalid combination or order of filters, implementations SHOULD\nconsider the Route Rules with this configuration invalid. If all Route Rules\nin a Route are invalid, the entire Route would be considered invalid. If only\na portion of Route Rules are invalid, implementations MUST set the\n\"PartiallyInvalid\" condition for the Route.\n\nConformance-levels at this level are defined based on the type of filter:\n\n- ALL core filters MUST be supported by all implementations.\n- Implementers are encouraged to support extended filters.\n- Implementation-specific custom filters have no API guarantees across\n  implementations.\n\nSpecifying the same filter multiple times is not supported unless explicitly\nindicated in the filter.\n\nAll filters are expected to be compatible with each other except for the\nURLRewrite and RequestRedirect filters, which may not be combined. If an\nimplementation cannot support other combinations of filters, they must clearly\ndocument that limitation. In cases where incompatible or unsupported\nfilters are specified and cause the ` + "`" + `Accepted` + "`" + ` condition to be set to status\n` + "`" + `False` + "`" + `, implementations may use the ` + "`" + `IncompatibleFilters` + "`" + ` reason to specify\nthis configuration error.\n\nSupport: Core\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=16\n+kubebuilder:validation:XValidation:message=\"May specify either httpRouteFilterRequestRedirect or httpRouteFilterRequestRewrite, but not both\",rule=\"!(self.exists(f, f.type == 'RequestRedirect') \u0026\u0026 self.exists(f, f.type == 'URLRewrite'))\"\n+kubebuilder:validation:XValidation:message=\"CORS filter cannot be repeated\",rule=\"self.filter(f, f.type == 'CORS').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"RequestHeaderModifier filter cannot be repeated\",rule=\"self.filter(f, f.type == 'RequestHeaderModifier').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"ResponseHeaderModifier filter cannot be repeated\",rule=\"self.filter(f, f.type == 'ResponseHeaderModifier').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"RequestRedirect filter cannot be repeated\",rule=\"self.filter(f, f.type == 'RequestRedirect').size() \u003c= 1\"\n+kubebuilder:validation:XValidation:message=\"URLRewrite filter cannot be repeated\",rule=\"self.filter(f, f.type == 'URLRewrite').size() \u003c= 1\"",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPRouteFilter"
+                    }
+                },
+                "matches": {
+                    "description": "Matches define conditions used for matching the rule against incoming\nHTTP requests. Each match is independent, i.e. this rule will be matched\nif **any** one of the matches is satisfied.\n\nFor example, take the following matches configuration:\n\n` + "`" + `` + "`" + `` + "`" + `\nmatches:\n- path:\n    value: \"/foo\"\n  headers:\n  - name: \"version\"\n    value: \"v2\"\n- path:\n    value: \"/v2/foo\"\n` + "`" + `` + "`" + `` + "`" + `\n\nFor a request to match against this rule, a request must satisfy\nEITHER of the two conditions:\n\n- path prefixed with ` + "`" + `/foo` + "`" + ` AND contains the header ` + "`" + `version: v2` + "`" + `\n- path prefix of ` + "`" + `/v2/foo` + "`" + `\n\nSee the documentation for HTTPRouteMatch on how to specify multiple\nmatch conditions that should be ANDed together.\n\nIf no matches are specified, the default is a prefix\npath match on \"/\", which has the effect of matching every\nHTTP request.\n\nProxy or Load Balancer routing configuration generated from HTTPRoutes\nMUST prioritize matches based on the following criteria, continuing on\nties. Across all rules specified on applicable Routes, precedence must be\ngiven to the match having:\n\n* \"Exact\" path match.\n* \"Prefix\" path match with largest number of characters.\n* Method match.\n* Largest number of header matches.\n* Largest number of query param matches.\n\nNote: The precedence of RegularExpression path matches are implementation-specific.\n\nIf ties still exist across multiple Routes, matching precedence MUST be\ndetermined in order of the following criteria, continuing on ties:\n\n* The oldest Route based on creation timestamp.\n* The Route appearing first in alphabetical order by\n  \"{namespace}/{name}\".\n\nIf ties still exist within an HTTPRoute, matching precedence MUST be granted\nto the FIRST matching rule (in list order) with a match meeting the above\ncriteria.\n\nWhen no rules matching a request have been successfully attached to the\nparent a request is coming from, a HTTP 404 status code MUST be returned.\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=64\n+kubebuilder:default={{path:{ type: \"PathPrefix\", value: \"/\"}}}",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPRouteMatch"
+                    }
+                },
+                "name": {
+                    "description": "Name is the name of the route rule. This name MUST be unique within a Route if it is set.\n\nSupport: Extended\n+optional",
+                    "type": "string"
+                },
+                "retry": {
+                    "description": "Retry defines the configuration for when to retry an HTTP request.\n\nA request is retried when attempts is greater than 0 and the backend did\nnot process it. This is the case when the connection could not be\nestablished, or when the backend explicitly rejected the request, either\nbefore processing it or with one of the configured status codes.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRouteRetry"
+                        }
+                    ]
+                },
+                "sessionPersistence": {
+                    "description": "Deprecated: use the Backend resource for session persistence (GEP-4894).\n\nSessionPersistence defines and configures session persistence\nfor the route rule.\n\nSupport: Extended\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.SessionPersistence"
+                        }
+                    ]
+                },
+                "timeouts": {
+                    "description": "Timeouts defines the timeouts that can be configured for an HTTP request.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPRouteTimeouts"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPRouteSpec": {
+            "type": "object",
+            "properties": {
+                "hostnames": {
+                    "description": "Hostnames defines a set of hostnames that should match against the HTTP Host\nheader to select a HTTPRoute used to process the request. Implementations\nMUST ignore any port value specified in the HTTP Host header while\nperforming a match and (absent of any applicable header modification\nconfiguration) MUST forward this header unmodified to the backend.\n\nValid values for Hostnames are determined by RFC 1123 definition of a\nhostname with 2 notable exceptions:\n\n1. IPs are not allowed.\n2. A hostname may be prefixed with a wildcard label (` + "`" + `*.` + "`" + `). The wildcard\n   label must appear by itself as the first label.\n\nIf a hostname is specified by both the Listener and HTTPRoute, there\nmust be at least one intersecting hostname for the HTTPRoute to be\nattached to the Listener. For example:\n\n* A Listener with ` + "`" + `test.example.com` + "`" + ` as the hostname matches HTTPRoutes\n  that have either not specified any hostnames, or have specified at\n  least one of ` + "`" + `test.example.com` + "`" + ` or ` + "`" + `*.example.com` + "`" + `.\n* A Listener with ` + "`" + `*.example.com` + "`" + ` as the hostname matches HTTPRoutes\n  that have either not specified any hostnames or have specified at least\n  one hostname that matches the Listener hostname. For example,\n  ` + "`" + `*.example.com` + "`" + `, ` + "`" + `test.example.com` + "`" + `, and ` + "`" + `foo.test.example.com` + "`" + ` would\n  all match. On the other hand, ` + "`" + `example.com` + "`" + ` and ` + "`" + `test.example.net` + "`" + ` would\n  not match.\n\nHostnames that are prefixed with a wildcard label (` + "`" + `*.` + "`" + `) are interpreted\nas a suffix match. That means that a match for ` + "`" + `*.example.com` + "`" + ` would match\nboth ` + "`" + `test.example.com` + "`" + `, and ` + "`" + `foo.test.example.com` + "`" + `, but not ` + "`" + `example.com` + "`" + `.\n\nIf both the Listener and HTTPRoute have specified hostnames, any\nHTTPRoute hostnames that do not match the Listener hostname MUST be\nignored. For example, if a Listener specified ` + "`" + `*.example.com` + "`" + `, and the\nHTTPRoute specified ` + "`" + `test.example.com` + "`" + ` and ` + "`" + `test.example.net` + "`" + `,\n` + "`" + `test.example.net` + "`" + ` must not be considered for a match.\n\nIf both the Listener and HTTPRoute have specified hostnames, and none\nmatch with the criteria above, then the HTTPRoute is not accepted. The\nimplementation must raise an 'Accepted' Condition with a status of\n` + "`" + `False` + "`" + ` in the corresponding RouteParentStatus.\n\nIn the event that multiple HTTPRoutes specify intersecting hostnames (e.g.\noverlapping wildcard matching and exact matching hostnames), precedence must\nbe given to rules from the HTTPRoute with the largest number of:\n\n* Characters in a matching non-wildcard hostname.\n* Characters in a matching hostname.\n\nWhen multiple HTTPRoutes attach to the same Listener and yield identical\nListener/Route intersected hostnames, implementations SHOULD evaluate\nprecedence using the original hostnames configured on the Route, not the\ncalculated Listener/Route hostname intersection.\n\nResolving Route precedence using original Route hostname specificity is an\nExtended feature. Implementations that support this behavior SHOULD claim\nsupport for the ` + "`" + `GatewayRouteHostnameIntersectionPrecedence` + "`" + ` feature.\nImplementations that do not support this feature MAY evaluate precedence\nusing the calculated Listener/Route hostname intersection.\n\nSupport: Core\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "parentRefs": {
+                    "description": "ParentRefs references the resources (usually Gateways) that a Route wants\nto be attached to. Note that the referenced parent resource needs to\nallow this for the attachment to be complete. For Gateways, that means\nthe Gateway needs to allow attachment from Routes of this kind and\nnamespace. For Services, that means the Service must either be in the same\nnamespace for a \"producer\" route, or the mesh implementation must support\nand allow \"consumer\" routes for the referenced Service. ReferenceGrant is\nnot applicable for governing ParentRefs to Services - it is not possible to\ncreate a \"producer\" route for a Service in a different namespace from the\nRoute.\n\nThere are two kinds of parent resources with \"Core\" support:\n\n* Gateway (Gateway conformance profile)\n* Service (Mesh conformance profile, ClusterIP Services only)\n\nThis API may be extended in the future to support additional kinds of parent\nresources.\n\nParentRefs must be _distinct_. This means either that:\n\n* They select different objects.  If this is the case, then parentRef\n  entries are distinct. In terms of fields, this means that the\n  multi-part key defined by ` + "`" + `group` + "`" + `, ` + "`" + `kind` + "`" + `, ` + "`" + `namespace` + "`" + `, and ` + "`" + `name` + "`" + ` must\n  be unique across all parentRef entries in the Route.\n* They do not select different objects, but for each optional field used,\n  each ParentRef that selects the same object must set the same set of\n  optional fields to different values. If one ParentRef sets a\n  combination of optional fields, all must set the same combination.\n\nSome examples:\n\n* If one ParentRef sets ` + "`" + `sectionName` + "`" + `, all ParentRefs referencing the\n  same object must also set ` + "`" + `sectionName` + "`" + `.\n* If one ParentRef sets ` + "`" + `port` + "`" + `, all ParentRefs referencing the same\n  object must also set ` + "`" + `port` + "`" + `.\n* If one ParentRef sets ` + "`" + `sectionName` + "`" + ` and ` + "`" + `port` + "`" + `, all ParentRefs\n  referencing the same object must also set ` + "`" + `sectionName` + "`" + ` and ` + "`" + `port` + "`" + `.\n\nIt is possible to separately reference multiple distinct objects that may\nbe collapsed by an implementation. For example, some implementations may\nchoose to merge compatible Gateway Listeners together. If that is the\ncase, the list of routes attached to those resources should also be\nmerged.\n\nNote that for ParentRefs that cross namespace boundaries, there are specific\nrules. Cross-namespace references are only valid if they are explicitly\nallowed by something in the namespace they are referring to. For example,\nGateway has the AllowedRoutes field, and ReferenceGrant provides a\ngeneric way to enable other kinds of cross-namespace reference.\n\n\u003cgateway:experimental:description\u003e\nParentRefs from a Route to a Service in the same namespace are \"producer\"\nroutes, which apply default routing rules to inbound connections from\nany namespace to the Service.\n\nParentRefs from a Route to a Service in a different namespace are\n\"consumer\" routes, and these routing rules are only applied to outbound\nconnections originating from the same namespace as the Route, for which\nthe intended destination of the connections are a Service targeted as a\nParentRef of the Route.\n\u003c/gateway:experimental:description\u003e\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=32\n\u003cgateway:util:excludeFromCRD\u003e\nEnsures that when the same parent is referenced more than once, each reference\ncarries a distinct, non-empty sectionName. The first rule enforces consistency\n(all refs specify sectionName or none do), the second enforces uniqueness.\n\u003c/gateway:util:excludeFromCRD\u003e\n\u003cgateway:standard:validation:XValidation:message=\"sectionName must be specified when parentRefs includes 2 or more references to the same parent\",rule=\"self.all(p1, self.all(p2, p1.group == p2.group \u0026\u0026 p1.kind == p2.kind \u0026\u0026 p1.name == p2.name \u0026\u0026 (((!has(p1.__namespace__) || p1.__namespace__ == '') \u0026\u0026 (!has(p2.__namespace__) || p2.__namespace__ == '')) || (has(p1.__namespace__) \u0026\u0026 has(p2.__namespace__) \u0026\u0026 p1.__namespace__ == p2.__namespace__ )) ? ((!has(p1.sectionName) || p1.sectionName == '') == (!has(p2.sectionName) || p2.sectionName == '')) : true))\"\u003e\n\u003cgateway:standard:validation:XValidation:message=\"sectionName must be unique when parentRefs includes 2 or more references to the same parent\",rule=\"self.all(p1, self.exists_one(p2, p1.group == p2.group \u0026\u0026 p1.kind == p2.kind \u0026\u0026 p1.name == p2.name \u0026\u0026 (((!has(p1.__namespace__) || p1.__namespace__ == '') \u0026\u0026 (!has(p2.__namespace__) || p2.__namespace__ == '')) || (has(p1.__namespace__) \u0026\u0026 has(p2.__namespace__) \u0026\u0026 p1.__namespace__ == p2.__namespace__ )) \u0026\u0026 (((!has(p1.sectionName) || p1.sectionName == '') \u0026\u0026 (!has(p2.sectionName) || p2.sectionName == '')) || (has(p1.sectionName) \u0026\u0026 has(p2.sectionName) \u0026\u0026 p1.sectionName == p2.sectionName))))\"\u003e\n\u003cgateway:util:excludeFromCRD\u003e\nExperimental variants of the above rules that additionally require the combination\nof sectionName and port to be consistently specified and unique across refs.\n\u003c/gateway:util:excludeFromCRD\u003e\n\u003cgateway:experimental:validation:XValidation:message=\"sectionName or port must be specified when parentRefs includes 2 or more references to the same parent\",rule=\"self.all(p1, self.all(p2, p1.group == p2.group \u0026\u0026 p1.kind == p2.kind \u0026\u0026 p1.name == p2.name \u0026\u0026 (((!has(p1.__namespace__) || p1.__namespace__ == '') \u0026\u0026 (!has(p2.__namespace__) || p2.__namespace__ == '')) || (has(p1.__namespace__) \u0026\u0026 has(p2.__namespace__) \u0026\u0026 p1.__namespace__ == p2.__namespace__)) ? ((!has(p1.sectionName) || p1.sectionName == '') == (!has(p2.sectionName) || p2.sectionName == '') \u0026\u0026 (!has(p1.port) || p1.port == 0) == (!has(p2.port) || p2.port == 0)): true))\"\u003e\n\u003cgateway:experimental:validation:XValidation:message=\"sectionName or port must be unique when parentRefs includes 2 or more references to the same parent\",rule=\"self.all(p1, self.exists_one(p2, p1.group == p2.group \u0026\u0026 p1.kind == p2.kind \u0026\u0026 p1.name == p2.name \u0026\u0026 (((!has(p1.__namespace__) || p1.__namespace__ == '') \u0026\u0026 (!has(p2.__namespace__) || p2.__namespace__ == '')) || (has(p1.__namespace__) \u0026\u0026 has(p2.__namespace__) \u0026\u0026 p1.__namespace__ == p2.__namespace__ )) \u0026\u0026 (((!has(p1.sectionName) || p1.sectionName == '') \u0026\u0026 (!has(p2.sectionName) || p2.sectionName == '')) || ( has(p1.sectionName) \u0026\u0026 has(p2.sectionName) \u0026\u0026 p1.sectionName == p2.sectionName)) \u0026\u0026 (((!has(p1.port) || p1.port == 0) \u0026\u0026 (!has(p2.port) || p2.port == 0)) || (has(p1.port) \u0026\u0026 has(p2.port) \u0026\u0026 p1.port == p2.port))))\"\u003e",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.ParentReference"
+                    }
+                },
+                "rules": {
+                    "description": "Rules are a list of HTTP matchers, filters and actions.\n\n+optional\n+listType=atomic\n+kubebuilder:validation:XValidation:message=\"Rule name must be unique within the route\",rule=\"self.all(l1, !has(l1.name) || self.exists_one(l2, has(l2.name) \u0026\u0026 l1.name == l2.name))\"\n+kubebuilder:validation:MinItems=1\n+kubebuilder:validation:MaxItems=16\n+kubebuilder:default={{matches: {{path: {type: \"PathPrefix\", value: \"/\"}}}}}\n\u003cgateway:util:excludeFromCRD\u003e\nValidates that the total number of matches across all rules does not exceed 128.\nCEL does not support aggregate functions like sum() over lists, so each of the\n(up to 16) rules is checked individually and their match counts are summed explicitly.\n\u003c/gateway:util:excludeFromCRD\u003e\n+kubebuilder:validation:XValidation:message=\"While 16 rules and 64 matches per rule are allowed, the total number of matches across all rules in a route must be less than 128\",rule=\"(self.size() \u003e 0 ? self[0].matches.size() : 0) + (self.size() \u003e 1 ? self[1].matches.size() : 0) + (self.size() \u003e 2 ? self[2].matches.size() : 0) + (self.size() \u003e 3 ? self[3].matches.size() : 0) + (self.size() \u003e 4 ? self[4].matches.size() : 0) + (self.size() \u003e 5 ? self[5].matches.size() : 0) + (self.size() \u003e 6 ? self[6].matches.size() : 0) + (self.size() \u003e 7 ? self[7].matches.size() : 0) + (self.size() \u003e 8 ? self[8].matches.size() : 0) + (self.size() \u003e 9 ? self[9].matches.size() : 0) + (self.size() \u003e 10 ? self[10].matches.size() : 0) + (self.size() \u003e 11 ? self[11].matches.size() : 0) + (self.size() \u003e 12 ? self[12].matches.size() : 0) + (self.size() \u003e 13 ? self[13].matches.size() : 0) + (self.size() \u003e 14 ? self[14].matches.size() : 0) + (self.size() \u003e 15 ? self[15].matches.size() : 0) \u003c= 128\"",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.HTTPRouteRule"
+                    }
+                },
+                "useDefaultGateways": {
+                    "description": "UseDefaultGateways indicates the default Gateway scope to use for this\nRoute. If unset (the default) or set to None, the Route will not be\nattached to any default Gateway; if set, it will be attached to any\ndefault Gateway supporting the named scope, subject to the usual rules\nabout which Routes a Gateway is allowed to claim.\n\nThink carefully before using this functionality! The set of default\nGateways supporting the requested scope can change over time without\nany notice to the Route author, and in many situations it will not be\nappropriate to request a default Gateway for a given Route -- for\nexample, a Route with specific security requirements should almost\ncertainly not use a default Gateway.\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.GatewayDefaultScope"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HTTPRouteStatus": {
+            "type": "object",
+            "properties": {
+                "parents": {
+                    "description": "Parents is a list of parent resources (usually Gateways) that are\nassociated with the route, and the status of the route with respect to\neach parent. When this route attaches to a parent, the controller that\nmanages the parent must add an entry to this list when the controller\nfirst sees the route and should update the entry as appropriate when the\nroute or gateway is modified.\n\nNote that parent references that cannot be resolved by an implementation\nof this API will not be added to this list. Implementations of this API\ncan only populate Route status for the Gateways/parent resources they are\nresponsible for.\n\nA maximum of 32 Gateways will be represented in this list. An empty list\nmeans the route has not been attached to any Gateway.\n\n\u003cgateway:util:excludeFromCRD\u003e\nNotes for implementors:\n\nWhile parents is not a listType ` + "`" + `map` + "`" + `, this is due to the fact that the\nlist key is not scalar, and Kubernetes is unable to represent this.\n\nParent status MUST be considered to be namespaced by the combination of\nthe parentRef and controllerName fields, and implementations should keep\nthe following rules in mind when updating this status:\n\n* Implementations MUST update only entries that have a matching value of\n  ` + "`" + `controllerName` + "`" + ` for that implementation.\n* Implementations MUST NOT update entries with non-matching ` + "`" + `controllerName` + "`" + `\n  fields.\n* Implementations MUST treat each ` + "`" + `parentRef` + "`" + `` + "`" + ` in the Route separately and\n  update its status based on the relationship with that parent.\n* Implementations MUST perform a read-modify-write cycle on this field\n  before modifying it. That is, when modifying this field, implementations\n  must be confident they have fetched the most recent version of this field,\n  and ensure that changes they make are on that recent version.\n\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+required\n+listType=atomic\n+kubebuilder:validation:MaxItems=32",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.RouteParentStatus"
+                    }
+                }
+            }
+        },
+        "v1.HTTPRouteTimeouts": {
+            "type": "object",
+            "properties": {
+                "backendRequest": {
+                    "description": "BackendRequest specifies a timeout for an individual request from the gateway\nto a backend. This covers the time from when the request first starts being\nsent from the gateway to when the full response has been received from the backend.\n\nSetting a timeout to the zero duration (e.g. \"0s\") SHOULD disable the timeout\ncompletely. Implementations that cannot completely disable the timeout MUST\ninstead interpret the zero duration as the longest possible value to which\nthe timeout can be set.\n\nAn entire client HTTP transaction with a gateway, covered by the Request timeout,\nmay result in more than one call from the gateway to the destination backend,\nfor example, if automatic retries are supported.\n\nThe value of BackendRequest must be a Gateway API Duration string as defined by\nGEP-2257.  When this field is unspecified, its behavior is implementation-specific;\nwhen specified, the value of BackendRequest must be no more than the value of the\nRequest timeout (since the Request timeout encompasses the BackendRequest timeout).\n\nSupport: Extended\n\n+optional",
+                    "type": "string"
+                },
+                "request": {
+                    "description": "Request specifies the maximum duration for a gateway to respond to an HTTP request.\nIf the gateway has not been able to respond before this deadline is met, the gateway\nMUST return a timeout error.\n\nFor example, setting the ` + "`" + `rules.timeouts.request` + "`" + ` field to the value ` + "`" + `10s` + "`" + ` in an\n` + "`" + `HTTPRoute` + "`" + ` will cause a timeout if a client request is taking longer than 10 seconds\nto complete.\n\nSetting a timeout to the zero duration (e.g. \"0s\") SHOULD disable the timeout\ncompletely. Implementations that cannot completely disable the timeout MUST\ninstead interpret the zero duration as the longest possible value to which\nthe timeout can be set.\n\nThis timeout is intended to cover as close to the whole request-response transaction\nas possible although an implementation MAY choose to start the timeout after the entire\nrequest stream has been received instead of immediately after the transaction is\ninitiated by the client.\n\nThe value of Request is a Gateway API Duration string as defined by GEP-2257. When this\nfield is unspecified, request timeout behavior is implementation-specific.\n\nSupport: Extended\n\n+optional",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HTTPURLRewriteFilter": {
+            "type": "object",
+            "properties": {
+                "hostname": {
+                    "description": "Hostname is the value to be used to replace the Host header value during\nforwarding.\n\nSupport: Extended\n\n+optional",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "Path defines a path rewrite.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPPathModifier"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.HeaderConfig": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Name defines the name of the header used for session persistence.\nThe client must include this header in subsequent requests to\nmaintain the session.\n\nSupport: Core\n\n+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.HeaderMatchType": {
+            "type": "string",
+            "enum": [
+                "Exact",
+                "RegularExpression"
+            ],
+            "x-enum-varnames": [
+                "HeaderMatchExact",
+                "HeaderMatchRegularExpression"
+            ]
+        },
+        "v1.LabelSelector": {
+            "type": "object",
+            "properties": {
+                "matchExpressions": {
+                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.\n+optional\n+listType=atomic",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.LabelSelectorRequirement"
+                    }
+                },
+                "matchLabels": {
+                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.\n+optional",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "v1.LabelSelectorOperator": {
+            "type": "string",
+            "enum": [
+                "In",
+                "NotIn",
+                "Exists",
+                "DoesNotExist"
+            ],
+            "x-enum-varnames": [
+                "LabelSelectorOpIn",
+                "LabelSelectorOpNotIn",
+                "LabelSelectorOpExists",
+                "LabelSelectorOpDoesNotExist"
+            ]
+        },
+        "v1.LabelSelectorRequirement": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "description": "key is the label key that the selector applies to.",
+                    "type": "string"
+                },
+                "operator": {
+                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LabelSelectorOperator"
+                        }
+                    ]
+                },
+                "values": {
+                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.\n+optional\n+listType=atomic",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "v1.Listener": {
+            "type": "object",
+            "properties": {
+                "allowedRoutes": {
+                    "description": "AllowedRoutes defines the types of routes that MAY be attached to a\nListener and the trusted namespaces where those Route resources MAY be\npresent.\n\nAlthough a client request may match multiple route rules, only one rule\nmay ultimately receive the request. Matching precedence MUST be\ndetermined in order of the following criteria:\n\n* The most specific match as defined by the Route type.\n* The oldest Route based on creation timestamp. For example, a Route with\n  a creation timestamp of \"2020-09-08 01:02:03\" is given precedence over\n  a Route with a creation timestamp of \"2020-09-08 01:02:04\".\n* If everything else is equivalent, the Route appearing first in\n  alphabetical order (namespace/name) should be given precedence. For\n  example, foo/bar is given precedence over foo/baz.\n\nAll valid rules within a Route attached to this Listener should be\nimplemented. Invalid Route rules can be ignored (sometimes that will mean\nthe full Route). If a Route rule transitions from valid to invalid,\nsupport for that Route rule should be dropped to ensure consistency. For\nexample, even if a filter specified by a Route rule is invalid, the rest\nof the rules within that Route should still be supported.\n\nSupport: Core\n+kubebuilder:default={namespaces:{from: Same}}\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.AllowedRoutes"
+                        }
+                    ]
+                },
+                "filters": {
+                    "description": "Filters groups the pre-routing filter lists that run on every\nrequest accepted on this Listener, before route matching is\nperformed. Filters is only valid when Protocol is ` + "`" + `HTTP` + "`" + ` or\n` + "`" + `HTTPS` + "`" + `; this constraint is enforced by CEL validation on the\nenclosing Listener struct.\n\nSupport: Extended\n\n+optional\n\u003cgateway:experimental\u003e",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ListenerFilters"
+                        }
+                    ]
+                },
+                "hostname": {
+                    "description": "Hostname specifies the virtual hostname to match for protocol types that\ndefine this concept. When unspecified, all hostnames are matched. This\nfield is ignored for protocols that don't require hostname based\nmatching.\n\nImplementations MUST apply Hostname matching appropriately for each of\nthe following protocols:\n\n* TLS: The Listener Hostname MUST match the SNI.\n* HTTP: The Listener Hostname MUST match the Host header of the request.\n* HTTPS: The Listener Hostname SHOULD match both the SNI and Host header.\n  Note that this does not require the SNI and Host header to be the same.\n  The semantics of this are described in more detail below.\n\nTo ensure security, Section 11.1 of RFC-6066 emphasizes that server\nimplementations that rely on SNI hostname matching MUST also verify\nhostnames within the application protocol.\n\nSection 9.1.2 of RFC-7540 provides a mechanism for servers to reject the\nreuse of a connection by responding with the HTTP 421 Misdirected Request\nstatus code. This indicates that the origin server has rejected the\nrequest because it appears to have been misdirected.\n\nTo detect misdirected requests, Gateways SHOULD match the authority of\nthe requests with all the SNI hostname(s) configured across all the\nGateway Listeners on the same port and protocol:\n\n* If another Listener has an exact match or more specific wildcard entry,\n  the Gateway SHOULD return a 421.\n* If the current Listener (selected by SNI matching during ClientHello)\n  does not match the Host:\n    * If another Listener does match the Host, the Gateway SHOULD return a\n      421.\n    * If no other Listener matches the Host, the Gateway MUST return a\n      404.\n\nFor HTTPRoute and TLSRoute resources, there is an interaction with the\n` + "`" + `spec.hostnames` + "`" + ` array. When both listener and route specify hostnames,\nthere MUST be an intersection between the values for a Route to be\naccepted. For more information, refer to the Route specific Hostnames\ndocumentation.\n\nHostnames that are prefixed with a wildcard label (` + "`" + `*.` + "`" + `) are interpreted\nas a suffix match. That means that a match for ` + "`" + `*.example.com` + "`" + ` would match\nboth ` + "`" + `test.example.com` + "`" + `, and ` + "`" + `foo.test.example.com` + "`" + `, but not ` + "`" + `example.com` + "`" + `.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the Listener. This name MUST be unique within a\nGateway.\n\nSupport: Core\n+required",
+                    "type": "string"
+                },
+                "port": {
+                    "description": "Port is the network port. Multiple listeners may use the\nsame port, subject to the Listener compatibility rules.\n\nSupport: Core\n\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535\n\n+required",
+                    "type": "integer"
+                },
+                "protocol": {
+                    "description": "Protocol specifies the network protocol this listener expects to receive.\n\nSupport: Core\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ProtocolType"
+                        }
+                    ]
+                },
+                "tls": {
+                    "description": "TLS is the TLS configuration for the Listener. This field is required if\nthe Protocol field is \"HTTPS\" or \"TLS\". It is invalid to set this field\nif the Protocol field is \"HTTP\", \"TCP\", or \"UDP\".\n\nThe association of SNIs to Certificate defined in ListenerTLSConfig is\ndefined based on the Hostname field for this listener.\n\nThe GatewayClass MUST use the longest matching SNI out of all\navailable certificates for any TLS handshake.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ListenerTLSConfig"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.ListenerFilter": {
+            "type": "object",
+            "properties": {
+                "extensionRef": {
+                    "description": "+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LocalObjectReference"
+                        }
+                    ]
+                },
+                "externalAuth": {
+                    "description": "+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HTTPExternalAuthFilter"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type identifies which variant of the discriminated union below is\npopulated. Uses the same union-discriminator pattern as\nHTTPRouteFilter and GRPCRouteFilter.\n\n+unionDiscriminator\n+kubebuilder:validation:Enum=ExternalAuth;ExtensionRef\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ListenerFilterType"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.ListenerFilterType": {
+            "type": "string",
+            "enum": [
+                "ExternalAuth",
+                "ExtensionRef"
+            ],
+            "x-enum-varnames": [
+                "ListenerFilterExternalAuth",
+                "ListenerFilterExtensionRef"
+            ]
+        },
+        "v1.ListenerFilters": {
+            "type": "object",
+            "properties": {
+                "requests": {
+                    "description": "Implementations MUST execute the filters in the exact order they\nappear here and MUST NOT reorder them. If an implementation can\nnot implement the filters in the order they are specified, the\nimplementation MUST set the \"Accepted\" Listener condition to \"false\"\nwith the \"InvalidListenerFilterOrder\" reason.\n\nRequests only apply to connections with a visible HTTP stream\nand metadata (Protocol=HTTP, or Protocol=HTTPS with TLS\nterminated at the Gateway).\n\nRequests may mutate inputs that route matching consumes\n(path, request headers, method, computed metadata), with the\nexplicit exception of the ` + "`" + `Host` + "`" + ` and ` + "`" + `:authority` + "`" + ` headers. If a\nListenerFilter attempts to modify either header, implementations\nMUST NOT allow that modification to take effect. Implementations\nSHOULD satisfy this by ignoring the mutation and continuing to\nprocess the request with the original value; they MAY instead\nfail the request with a 5xx response. Implementations MUST\nevaluate route matching exactly once after the last\nListenerFilter has run.\n\nRequests MUST NOT be interpreted as changing which Listener\nhandles the request. Listener selection is decided from inputs\nthe client committed to before any pre-routing filter runs: TLS\nSNI (for HTTPS) or the request's initial Host header (for HTTP).\nBecause filters cannot modify Host or :authority, the input to\ncleartext-HTTP Listener selection cannot change; Listener\nselection therefore does not need to be re-evaluated after\npre-routing filters run, and MUST NOT be.\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=16",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.ListenerFilter"
+                    }
+                }
+            }
+        },
+        "v1.ListenerNamespaces": {
+            "type": "object",
+            "properties": {
+                "from": {
+                    "description": "From indicates where ListenerSets can attach to this Gateway. Possible\nvalues are:\n\n* Same: Only ListenerSets in the same namespace may be attached to this Gateway.\n* Selector: ListenerSets in namespaces selected by the selector may be attached to this Gateway.\n* All: ListenerSets in all namespaces may be attached to this Gateway.\n* None: Only listeners defined in the Gateway's spec are allowed\n\nThe default value None\n\n+optional\n+kubebuilder:default=None\n+kubebuilder:validation:Enum=All;Selector;Same;None",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.FromNamespaces"
+                        }
+                    ]
+                },
+                "selector": {
+                    "description": "Selector must be specified when From is set to \"Selector\". In that case,\nonly ListenerSets in Namespaces matching this Selector will be selected by this\nGateway. This field is ignored for other values of \"From\".\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LabelSelector"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.ListenerStatus": {
+            "type": "object",
+            "properties": {
+                "attachedRoutes": {
+                    "description": "AttachedRoutes represents the total number of Routes that have been\nsuccessfully attached to this Listener.\n\nSuccessful attachment of a Route to a Listener is based solely on the\ncombination of the AllowedRoutes field on the corresponding Listener\nand the Route's ParentRefs field. A Route is successfully attached to\na Listener when it is selected by the Listener's AllowedRoutes field\nAND the Route has a valid ParentRef selecting the whole Gateway\nresource or a specific Listener as a parent resource (more detail on\nattachment semantics can be found in the documentation on the various\nRoute kinds ParentRefs fields). Listener or Route status does not impact\nsuccessful attachment, i.e. the AttachedRoutes field count MUST be set\nfor Listeners, even if the Accepted condition of an individual Listener is set\nto \"False\". The AttachedRoutes number represents the number of Routes with\nthe Accepted condition set to \"True\" that have been attached to this Listener.\nRoutes with any other value for the Accepted condition MUST NOT be included\nin this count.\n\nUses for this field include troubleshooting Route attachment and\nmeasuring blast radius/impact of changes to a Listener.\n+required",
+                    "type": "integer"
+                },
+                "conditions": {
+                    "description": "Conditions describe the current condition of this listener.\n\n\u003cgateway:util:excludeFromCRD\u003e\nNotes for implementors:\n\nConditions are a listType ` + "`" + `map` + "`" + `, which means that they function like a\nmap with a key of the ` + "`" + `type` + "`" + ` field _in the k8s apiserver_.\n\nThis means that implementations must obey some rules when updating this\nsection.\n\n* Implementations MUST perform a read-modify-write cycle on this field\n  before modifying it. That is, when modifying this field, implementations\n  must be confident they have fetched the most recent version of this field,\n  and ensure that changes they make are on that recent version.\n* Implementations MUST NOT remove or reorder Conditions that they are not\n  directly responsible for. For example, if an implementation sees a Condition\n  with type ` + "`" + `special.io/SomeField` + "`" + `, it MUST NOT remove, change or update that\n  Condition.\n* Implementations MUST always _merge_ changes into Conditions of the same Type,\n  rather than creating more than one Condition of the same Type.\n* Implementations MUST always update the ` + "`" + `observedGeneration` + "`" + ` field of the\n  Condition to the ` + "`" + `metadata.generation` + "`" + ` of the Gateway at the time of update creation.\n* If the ` + "`" + `observedGeneration` + "`" + ` of a Condition is _greater than_ the value the\n  implementation knows about, then it MUST NOT perform the update on that Condition,\n  but must wait for a future reconciliation and status update. (The assumption is that\n  the implementation's copy of the object is stale and an update will be re-triggered\n  if relevant.)\n\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+listType=map\n+listMapKey=type\n+kubebuilder:validation:MaxItems=8\n+required",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.Condition"
+                    }
+                },
+                "name": {
+                    "description": "Name is the name of the Listener that this status corresponds to.\n+required",
+                    "type": "string"
+                },
+                "supportedKinds": {
+                    "description": "SupportedKinds is the list indicating the Kinds supported by this\nlistener. This MUST represent the kinds supported by an implementation for\nthat Listener configuration.\n\nIf kinds are specified in Spec that are not supported, they MUST NOT\nappear in this list and an implementation MUST set the \"ResolvedRefs\"\ncondition to \"False\" with the \"InvalidRouteKinds\" reason. If both valid\nand invalid Route kinds are specified, the implementation MUST\nreference the valid Route kinds that have been specified.\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=8",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.RouteGroupKind"
+                    }
+                }
+            }
+        },
+        "v1.ListenerTLSConfig": {
+            "type": "object",
+            "properties": {
+                "certificateRefs": {
+                    "description": "CertificateRefs contains a series of references to Kubernetes objects that\ncontains TLS certificates and private keys. These certificates are used to\nestablish a TLS handshake for requests that match the hostname of the\nassociated listener.\n\nA single CertificateRef to a Kubernetes Secret has \"Core\" support.\nImplementations MAY choose to support attaching multiple certificates to\na Listener, but this behavior is implementation-specific.\n\nReferences to a resource in different namespace are invalid UNLESS there\nis a ReferenceGrant in the target namespace that allows the certificate\nto be attached. If a ReferenceGrant does not allow this reference, the\n\"ResolvedRefs\" condition MUST be set to False for this listener with the\n\"RefNotPermitted\" reason.\n\nThis field is required to have at least one element when the mode is set\nto \"Terminate\" (default) and is optional otherwise.\n\nCertificateRefs can reference to standard Kubernetes resources, i.e.\nSecret, or implementation-specific custom resources.\n\nSupport: Core - A single reference to a Kubernetes Secret of type kubernetes.io/tls\n\nSupport: Implementation-specific (More than one reference or other resource types)\n\n+optional\n+listType=atomic\n+kubebuilder:validation:MaxItems=64",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.SecretObjectReference"
+                    }
+                },
+                "mode": {
+                    "description": "Mode defines the TLS behavior for the TLS session initiated by the client.\nThere are two possible modes:\n\n- Terminate: The TLS session between the downstream client and the\n  Gateway is terminated at the Gateway. This mode requires certificates\n  to be specified in some way, such as populating the certificateRefs\n  field.\n- Passthrough: The TLS session is NOT terminated by the Gateway. This\n  implies that the Gateway can't decipher the TLS stream except for\n  the ClientHello message of the TLS protocol. The certificateRefs field\n  is ignored in this mode.\n\nSupport: Core\n\n+optional\n+kubebuilder:default=Terminate",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.TLSModeType"
+                        }
+                    ]
+                },
+                "options": {
+                    "description": "Options are a list of key/value pairs to enable extended TLS\nconfiguration for each implementation. For example, configuring the\nminimum TLS version or supported cipher suites.\n\nA set of common keys MAY be defined by the API in the future. To avoid\nany ambiguity, implementation-specific definitions MUST use\ndomain-prefixed names, such as ` + "`" + `example.com/my-custom-option` + "`" + `.\nUn-prefixed names are reserved for key names defined by Gateway API.\n\nSupport: Implementation-specific\n\n+optional\n+kubebuilder:validation:MaxProperties=16",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "v1.LocalObjectReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent. For example, \"gateway.networking.k8s.io\".\nWhen unspecified or empty string, core API group is inferred.\n+required",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent. For example \"HTTPRoute\" or \"Service\".\n+required",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.LocalParametersReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent.\n+required",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent.\n+required",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=253\n+required",
+                    "type": "string"
+                }
+            }
         },
         "v1.ManagedFieldsEntry": {
             "type": "object",
@@ -17243,6 +18849,27 @@ const docTemplate = `{
                 }
             }
         },
+        "v1.ObjectReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent. For example, \"gateway.networking.k8s.io\".\nWhen set to the empty string, core API group is inferred.\n+required",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent. For example \"ConfigMap\" or \"Service\".\n+required",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the referenced object. When unspecified, the local\nnamespace is inferred.\n\nNote that when a namespace different than the local namespace is specified,\na ReferenceGrant object is required in the referent namespace to allow that\nnamespace's owner to accept the reference. See the ReferenceGrant\ndocumentation for details.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                }
+            }
+        },
         "v1.OwnerReference": {
             "type": "object",
             "properties": {
@@ -17269,6 +18896,270 @@ const docTemplate = `{
                 "uid": {
                     "description": "UID of the referent.\nMore info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids\n+k8s:alpha(since:\"1.37\")=+k8s:required",
                     "type": "string"
+                }
+            }
+        },
+        "v1.ParametersReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent.\n+required",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent.\n+required",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n\n+kubebuilder:validation:MinLength=1\n+kubebuilder:validation:MaxLength=253\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the referent.\nThis field is required when referring to a Namespace-scoped resource and\nMUST be unset when referring to a Cluster-scoped resource.\n\n+optional",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.ParentReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent.\nWhen unspecified, \"gateway.networking.k8s.io\" is inferred.\nTo set the core API group (such as for a \"Service\" kind referent),\nGroup must be explicitly set to \"\" (empty string).\n\nSupport: Core\n\n+kubebuilder:default=gateway.networking.k8s.io\n+optional",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent.\n\nThere are two kinds of parent resources with \"Core\" support:\n\n* Gateway (Gateway conformance profile)\n* Service (Mesh conformance profile, ClusterIP Services only)\n\nSupport for other resources is Implementation-Specific.\n\n+kubebuilder:default=Gateway\n+optional",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n\nSupport: Core\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the referent. When unspecified, this refers\nto the local namespace of the Route.\n\nNote that there are specific rules for ParentRefs which cross namespace\nboundaries. Cross-namespace references are only valid if they are explicitly\nallowed by something in the namespace they are referring to. For example:\nGateway has the AllowedRoutes field, and ReferenceGrant provides a\ngeneric way to enable any other kind of cross-namespace reference.\n\n\u003cgateway:experimental:description\u003e\nParentRefs from a Route to a Service in the same namespace are \"producer\"\nroutes, which apply default routing rules to inbound connections from\nany namespace to the Service.\n\nParentRefs from a Route to a Service in a different namespace are\n\"consumer\" routes, and these routing rules are only applied to outbound\nconnections originating from the same namespace as the Route, for which\nthe intended destination of the connections are a Service targeted as a\nParentRef of the Route.\n\u003c/gateway:experimental:description\u003e\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                },
+                "port": {
+                    "description": "Port is the network port this Route targets. It can be interpreted\ndifferently based on the type of parent resource.\n\nWhen the parent resource is a Gateway, this targets all listeners\nlistening on the specified port that also support this kind of Route(and\nselect this Route). It's not recommended to set ` + "`" + `Port` + "`" + ` unless the\nnetworking behaviors specified in a Route must apply to a specific port\nas opposed to a listener(s) whose port(s) may be changed. When both Port\nand SectionName are specified, the name and port of the selected listener\nmust match both specified values.\n\n\u003cgateway:experimental:description\u003e\nWhen the parent resource is a Service, this targets a specific port in the\nService spec. When both Port (experimental) and SectionName are specified,\nthe name and port of the selected port must match both specified values.\n\u003c/gateway:experimental:description\u003e\n\nImplementations MAY choose to support other parent resources.\nImplementations supporting other types of parent resources MUST clearly\ndocument how/if Port is interpreted.\n\nFor the purpose of status, an attachment is considered successful as\nlong as the parent resource accepts it partially. For example, Gateway\nlisteners can restrict which Routes can attach to them by Route kind,\nnamespace, or hostname. If 1 of 2 Gateway listeners accept attachment\nfrom the referencing Route, the Route MUST be considered successfully\nattached. If no Gateway listeners accept attachment from this Route,\nthe Route MUST be considered detached from the Gateway.\n\nSupport: Extended\n\n+optional\n\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535",
+                    "type": "integer"
+                },
+                "sectionName": {
+                    "description": "SectionName is the name of a section within the target resource. In the\nfollowing resources, SectionName is interpreted as the following:\n\n* Gateway: Listener name. When both Port (experimental) and SectionName\nare specified, the name and port of the selected listener must match\nboth specified values.\n* Service: Port name. When both Port (experimental) and SectionName\nare specified, the name and port of the selected listener must match\nboth specified values.\n\nImplementations MAY choose to support attaching Routes to other resources.\nIf that is the case, they MUST clearly document how SectionName is\ninterpreted.\n\nWhen unspecified (empty string), this will reference the entire resource.\nFor the purpose of status, an attachment is considered successful if at\nleast one section in the parent resource accepts it. For example, Gateway\nlisteners can restrict which Routes can attach to them by Route kind,\nnamespace, or hostname. If 1 of 2 Gateway listeners accept attachment from\nthe referencing Route, the Route MUST be considered successfully\nattached. If no Gateway listeners accept attachment from this Route, the\nRoute MUST be considered detached from the Gateway.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.PathMatchType": {
+            "type": "string",
+            "enum": [
+                "Exact",
+                "PathPrefix",
+                "RegularExpression"
+            ],
+            "x-enum-varnames": [
+                "PathMatchExact",
+                "PathMatchPathPrefix",
+                "PathMatchRegularExpression"
+            ]
+        },
+        "v1.ProtocolType": {
+            "type": "string",
+            "enum": [
+                "HTTP",
+                "HTTPS",
+                "TLS",
+                "TCP",
+                "UDP"
+            ],
+            "x-enum-varnames": [
+                "HTTPProtocolType",
+                "HTTPSProtocolType",
+                "TLSProtocolType",
+                "TCPProtocolType",
+                "UDPProtocolType"
+            ]
+        },
+        "v1.QueryParamMatchType": {
+            "type": "string",
+            "enum": [
+                "Exact",
+                "RegularExpression"
+            ],
+            "x-enum-varnames": [
+                "QueryParamMatchExact",
+                "QueryParamMatchRegularExpression"
+            ]
+        },
+        "v1.RouteGroupKind": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the Route.\n\n+optional\n+kubebuilder:default=gateway.networking.k8s.io",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is the kind of the Route.\n+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.RouteNamespaces": {
+            "type": "object",
+            "properties": {
+                "from": {
+                    "description": "From indicates where Routes will be selected for this Gateway. Possible\nvalues are:\n\n* All: Routes in all namespaces may be used by this Gateway.\n* Selector: Routes in namespaces selected by the selector may be used by\n  this Gateway.\n* Same: Only Routes in the same namespace may be used by this Gateway.\n\nSupport: Core\n\n+optional\n+kubebuilder:default=Same\n+kubebuilder:validation:Enum=All;Selector;Same",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.FromNamespaces"
+                        }
+                    ]
+                },
+                "selector": {
+                    "description": "Selector must be specified when From is set to \"Selector\". In that case,\nonly Routes in Namespaces matching this Selector will be selected by this\nGateway. This field is ignored for other values of \"From\".\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.LabelSelector"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.RouteParentStatus": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "description": "Conditions describes the status of the route with respect to the Gateway.\nNote that the route's availability is also subject to the Gateway's own\nstatus conditions and listener status.\n\nIf the Route's ParentRef specifies an existing Gateway that supports\nRoutes of this kind AND that Gateway's controller has sufficient access,\nthen that Gateway's controller MUST set the \"Accepted\" condition on the\nRoute, to indicate whether the route has been accepted or rejected by the\nGateway, and why.\n\nA Route MUST be considered \"Accepted\" if at least one of the Route's\nrules is implemented by the Gateway.\n\nThere are a number of cases where the \"Accepted\" condition may not be set\ndue to lack of controller visibility, that includes when:\n\n* The Route refers to a nonexistent parent.\n* The Route is of a type that the controller does not support.\n* The Route is in a namespace to which the controller does not have access.\n\n\u003cgateway:util:excludeFromCRD\u003e\n\nNotes for implementors:\n\nConditions are a listType ` + "`" + `map` + "`" + `, which means that they function like a\nmap with a key of the ` + "`" + `type` + "`" + ` field _in the k8s apiserver_.\n\nThis means that implementations must obey some rules when updating this\nsection.\n\n* Implementations MUST perform a read-modify-write cycle on this field\n  before modifying it. That is, when modifying this field, implementations\n  must be confident they have fetched the most recent version of this field,\n  and ensure that changes they make are on that recent version.\n* Implementations MUST NOT remove or reorder Conditions that they are not\n  directly responsible for. For example, if an implementation sees a Condition\n  with type ` + "`" + `special.io/SomeField` + "`" + `, it MUST NOT remove, change or update that\n  Condition.\n* Implementations MUST always _merge_ changes into Conditions of the same Type,\n  rather than creating more than one Condition of the same Type.\n* Implementations MUST always update the ` + "`" + `observedGeneration` + "`" + ` field of the\n  Condition to the ` + "`" + `metadata.generation` + "`" + ` of the Gateway at the time of update creation.\n* If the ` + "`" + `observedGeneration` + "`" + ` of a Condition is _greater than_ the value the\n  implementation knows about, then it MUST NOT perform the update on that Condition,\n  but must wait for a future reconciliation and status update. (The assumption is that\n  the implementation's copy of the object is stale and an update will be re-triggered\n  if relevant.)\n\n\u003c/gateway:util:excludeFromCRD\u003e\n\n+listType=map\n+listMapKey=type\n+kubebuilder:validation:MinItems=1\n+kubebuilder:validation:MaxItems=8\n+required",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.Condition"
+                    }
+                },
+                "controllerName": {
+                    "description": "ControllerName is a domain/path string that indicates the name of the\ncontroller that wrote this status. This corresponds with the\ncontrollerName field on GatewayClass.\n\nExample: \"example.net/gateway-controller\".\n\nThe format of this field is DOMAIN \"/\" PATH, where DOMAIN and PATH are\nvalid Kubernetes names\n(https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names).\n\nControllers MUST populate this field when writing status. Controllers should ensure that\nentries to status populated with their ControllerName are cleaned up when they are no\nlonger necessary.\n+required",
+                    "type": "string"
+                },
+                "parentRef": {
+                    "description": "ParentRef corresponds with a ParentRef in the spec that this\nRouteParentStatus struct describes the status of.\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.ParentReference"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.SecretObjectReference": {
+            "type": "object",
+            "properties": {
+                "group": {
+                    "description": "Group is the group of the referent. For example, \"gateway.networking.k8s.io\".\nWhen unspecified or empty string, core API group is inferred.\n\n+optional\n+kubebuilder:default=\"\"",
+                    "type": "string"
+                },
+                "kind": {
+                    "description": "Kind is kind of the referent. For example \"Secret\".\n\n+optional\n+kubebuilder:default=Secret",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name is the name of the referent.\n+required",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Namespace is the namespace of the referenced object. When unspecified, the local\nnamespace is inferred.\n\nNote that when a namespace different than the local namespace is specified,\na ReferenceGrant object is required in the referent namespace to allow that\nnamespace's owner to accept the reference. See the ReferenceGrant\ndocumentation for details.\n\nSupport: Core\n\n+optional",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.SessionPersistence": {
+            "type": "object",
+            "properties": {
+                "absoluteTimeout": {
+                    "description": "AbsoluteTimeout defines the absolute timeout of the persistent\nsession. Once the AbsoluteTimeout duration has elapsed, the\nsession becomes invalid.\n\nSupport: Extended\n\n+optional",
+                    "type": "string"
+                },
+                "cookie": {
+                    "description": "Cookie provides configuration settings that are specific\nto cookie-based session persistence.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.CookieConfig"
+                        }
+                    ]
+                },
+                "header": {
+                    "description": "Header provides configuration settings that are specific\nto header-based session persistence.\n\nSupport: Extended\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.HeaderConfig"
+                        }
+                    ]
+                },
+                "type": {
+                    "description": "Type defines the type of session persistence such as through\nthe use of a header or cookie. Defaults to cookie based session\npersistence.\n\nSupport: Core for \"Cookie\" type\n\nSupport: Extended for \"Header\" type\n\n+unionDiscriminator\n+optional\n+kubebuilder:default=Cookie",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.SessionPersistenceType"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.SessionPersistenceType": {
+            "type": "string",
+            "enum": [
+                "Cookie",
+                "Header"
+            ],
+            "x-enum-varnames": [
+                "CookieBasedSessionPersistence",
+                "HeaderBasedSessionPersistence"
+            ]
+        },
+        "v1.SupportedFeature": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "+required",
+                    "type": "string"
+                }
+            }
+        },
+        "v1.TLSConfig": {
+            "type": "object",
+            "properties": {
+                "validation": {
+                    "description": "Validation holds configuration information for validating the frontend (client).\nSetting this field will result in mutual authentication when connecting to the gateway.\nIn browsers this may result in a dialog appearing\nthat requests a user to specify the client certificate.\nThe maximum depth of a certificate chain accepted in verification is Implementation specific.\n\nSupport: Core\n\n+optional",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.FrontendTLSValidation"
+                        }
+                    ]
+                }
+            }
+        },
+        "v1.TLSModeType": {
+            "type": "string",
+            "enum": [
+                "Terminate",
+                "Passthrough"
+            ],
+            "x-enum-varnames": [
+                "TLSModeTerminate",
+                "TLSModePassthrough"
+            ]
+        },
+        "v1.TLSPortConfig": {
+            "type": "object",
+            "properties": {
+                "port": {
+                    "description": "The Port indicates the Port Number to which the TLS configuration will be\napplied. This configuration will be applied to all Listeners handling HTTPS\ntraffic that match this port.\n\nSupport: Core\n\n+required\n+kubebuilder:validation:Minimum=1\n+kubebuilder:validation:Maximum=65535",
+                    "type": "integer"
+                },
+                "tls": {
+                    "description": "TLS store the configuration that will be applied to all Listeners handling\nHTTPS traffic and matching given port.\n\nSupport: Core\n\n+required",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/v1.TLSConfig"
+                        }
+                    ]
                 }
             }
         },
