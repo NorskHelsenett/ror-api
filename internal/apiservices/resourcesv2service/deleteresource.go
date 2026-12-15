@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"github.com/NorskHelsenett/ror-api/internal/acl/aclservice"
-	"github.com/NorskHelsenett/ror/pkg/clients/mongodb"
 	"github.com/NorskHelsenett/ror/pkg/models/aclmodels"
 	"github.com/NorskHelsenett/ror/pkg/rlog"
 	"github.com/NorskHelsenett/ror/pkg/rorresources"
@@ -41,7 +40,7 @@ func DeleteResource(ctx context.Context, resource *rorresources.Resource) error 
 
 	//cache := GetResourceCache()
 	//cache.Remove(ctx, resource.GetUID())
-	databaseHelpers := NewResourceMongoDB(mongodb.GetMongodbConnection())
+	databaseHelpers := newResourceDB(getMongoConnection())
 	err := sendToMessageBus(ctx, resource, rortypes.K8sActionDelete)
 	if err != nil {
 		rortracer.SpanError(span, err, "unable to send delete action on rabbit queue")

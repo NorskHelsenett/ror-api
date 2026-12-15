@@ -5,7 +5,6 @@ import (
 	"net/http"
 
 	"github.com/NorskHelsenett/ror-api/internal/acl/aclservice"
-	"github.com/NorskHelsenett/ror/pkg/clients/mongodb"
 	"github.com/NorskHelsenett/ror/pkg/models/aclmodels"
 	"github.com/NorskHelsenett/ror/pkg/rlog"
 	"github.com/NorskHelsenett/ror/pkg/rorresources"
@@ -77,7 +76,7 @@ func NewOrUpdateResource(ctx context.Context, resource *rorresources.Resource) r
 	mongoCtx, cancel := context.WithTimeout(ctx, setTimeout)
 	defer cancel()
 
-	databaseHelpers := NewResourceMongoDB(mongodb.GetMongodbConnection())
+	databaseHelpers := newResourceDB(getMongoConnection())
 	err = databaseHelpers.Set(mongoCtx, resource)
 	if err != nil {
 		rlog.Errorc(ctx, "Failed to set resource", err)
