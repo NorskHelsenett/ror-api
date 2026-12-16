@@ -998,7 +998,7 @@
         "indexDigest": "sha256:b9bce08593dec000f55700e09121b02b0114c3e63eb0b9b3b42e77ac6e0bad0e",
         "promotedBy": "kjetils-labs",
         "runID": "49807945055",
-        "status": "promoting"
+        "status": "promoted"
       }
     },
     "v1.16.15": {
