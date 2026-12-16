@@ -1,15 +1,12 @@
 package resourcescontroller
 
 import (
-	"maps"
 	"net/http"
 
 	"github.com/NorskHelsenett/ror-api/internal/apiservices/resourcesv2service"
-	"github.com/NorskHelsenett/ror-api/internal/helpers/responsehelper"
 	"github.com/NorskHelsenett/ror-api/internal/models/responses"
 
 	"github.com/NorskHelsenett/ror-api/pkg/helpers/gincontext"
-	"github.com/NorskHelsenett/ror/pkg/rlog"
 	"github.com/NorskHelsenett/ror/pkg/rorresources"
 	"github.com/NorskHelsenett/ror/pkg/telemetry/rortracer"
 
@@ -17,84 +14,8 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 )
 
-// PatchResource patches one or more resources. The body is a
-// rorresources.ResourcePatchSet: each patch carries the uid, kind and
-// apiVersion of its resource, and only the fields it sets are changed. Fields
-// set to null are cleared; fields left out are untouched.
-//
-//	@Summary	Patch resources
-//	@Schemes
-//	@Description	Partially update one or more resources
-//	@Tags			resources
-//	@Accept			application/json
-//	@Produce		application/json
-//	@Param			patch	body		rorresources.ResourcePatchSet	true	"Partial resource fields to update"
-//	@Success		200		{object}	rorresources.ResourceUpdateResults
-//	@Failure		400		{object}	responses.Cluster
-//	@Failure		403		{string}	Forbidden
-//	@Failure		401		{object}	rorerror.ErrorData
-//	@Failure		404		{string}	Not	Found
-//	@Failure		500		{string}	Failure	message
-//	@Router			/v2/resources [patch]
-//	@Security		ApiKey || AccessToken
-func PatchResource() gin.HandlerFunc {
-	return func(c *gin.Context) {
-		ctx, cancel := gincontext.GetRorContextFromGinContext(c)
-		defer cancel()
-
-		ctx, span := rortracer.StartSpan(ctx, "v2.resourcescontroller.PatchResources")
-		defer span.End()
-
-		var updates rorresources.ResourcePatchSet
-		if err := c.BindJSON(&updates); err != nil {
-			rortracer.SpanError(span, err, "failed to bind JSON")
-			c.JSON(http.StatusBadRequest, responses.Cluster{
-				Status:  http.StatusBadRequest,
-				Message: "error",
-				Data:    map[string]any{"data": err.Error()},
-			})
-			return
-		}
-
-		if validationErr := validate.Struct(&updates); validationErr != nil {
-			_ = rortracer.SpanError(span, validationErr, "validation failed")
-			rlog.Error("validation failed", validationErr)
-			responsehelper.ErrorResponse(c, http.StatusBadRequest, validationErr)
-			return
-		}
-		span.AddEvent("request validated")
-
-		span.SetAttributes(attribute.Int("resources.count", len(updates.Resources)))
-
-		returnChannel := make(chan rorresources.ResourceUpdateResults, len(updates.Resources))
-
-		result := rorresources.ResourceUpdateResults{}
-		result.Results = make(map[string]rorresources.ResourceUpdateResult, len(updates.Resources))
-
-		span.AddEvent("processing started")
-		for _, resource := range updates.Resources {
-			go func(res *rorresources.ResourcePatch, returnChan chan rorresources.ResourceUpdateResults) {
-				returnChannel <- resourcesv2service.PatchResource(ctx, res.GetUID(), res)
-			}(resource, returnChannel)
-		}
-
-		for i := 0; i < len(updates.Resources); i++ {
-			response := <-returnChannel
-			maps.Copy(result.Results, response.Results)
-		}
-		span.AddEvent("processing complete")
-
-		resourcesProcessed.Add(float64(len(updates.Resources)))
-		resourcesRequests.Inc()
-
-		rortracer.SpanOk(span)
-		c.JSON(http.StatusOK, result)
-	}
-}
-
-// PatchResourceByUID patches a single resource by uid. The body carries the
-// uid, kind and apiVersion of the resource, and only the fields it sets are
-// changed. Fields set to null are cleared; fields left out are untouched.
+// Patch a resource by uid. Only the fields present in the request body are
+// updated; all other fields in the stored document are preserved.
 //
 //	@Summary	Patch resource by uid
 //	@Schemes
@@ -103,7 +24,7 @@ func PatchResource() gin.HandlerFunc {
 //	@Accept			application/json
 //	@Produce		application/json
 //	@Param			uid		path		string	true	"UID"
-//	@Param			patch	body		rorresources.ResourcePatch	true	"Partial resource fields to update"
+//	@Param			patch	body		object	true	"Partial resource fields to update"
 //	@Success		200		{object}	rorresources.ResourceUpdateResults
 //	@Failure		400		{object}	responses.Cluster
 //	@Failure		403		{string}	Forbidden
@@ -112,7 +33,7 @@ func PatchResource() gin.HandlerFunc {
 //	@Failure		500		{string}	Failure	message
 //	@Router			/v2/resources/uid/{uid} [patch]
 //	@Security		ApiKey || AccessToken
-func PatchResourceByUID() gin.HandlerFunc {
+func PatchResource() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx, cancel := gincontext.GetRorContextFromGinContext(c)
 		defer cancel()
@@ -133,8 +54,8 @@ func PatchResourceByUID() gin.HandlerFunc {
 			return
 		}
 
-		var update rorresources.ResourcePatch
-		if err := c.BindJSON(&update); err != nil {
+		var partial rorresources.Resource
+		if err := c.BindJSON(&partial); err != nil {
 			rortracer.SpanError(span, err, "failed to bind JSON")
 			c.JSON(http.StatusBadRequest, responses.Cluster{
 				Status:  http.StatusBadRequest,
@@ -144,23 +65,16 @@ func PatchResourceByUID() gin.HandlerFunc {
 			return
 		}
 
-		//use the validator library to validate required fields
-		if validationErr := validate.Struct(&update); validationErr != nil {
-			_ = rortracer.SpanError(span, validationErr, "validation failed")
-			rlog.Error("validation failed", validationErr)
-			responsehelper.ErrorResponse(c, http.StatusBadRequest, validationErr)
-			return
-		}
 		span.AddEvent("request validated")
 
-		result := resourcesv2service.PatchResource(ctx, uid, &update)
+		result := resourcesv2service.PatchResource(ctx, uid, &partial)
 
 		status := http.StatusOK
-		if r, ok := result.Results[uid]; ok {
+		for _, r := range result.Results {
 			status = r.Status
+			break
 		}
 
-		span.AddEvent("resource updated")
 		rortracer.SpanOk(span)
 		c.JSON(status, result)
 	}
