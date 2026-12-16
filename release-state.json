@@ -916,7 +916,7 @@
       }
     },
     "v1.16.14": {
-      "next": 3,
+      "next": 4,
       "attempts": {
         "48798507973": {
           "targetVersion": "v1.16.14",
@@ -959,6 +959,16 @@
             "reportDigest": "sha256:90f501a905d172186c237278199061f1281cc3fafad15b5ec60603e0011f1a64",
             "artifactID": "16529996678"
           }
+        },
+        "49788899725": {
+          "targetVersion": "v1.16.14",
+          "sourceSHA": "01eabf92eff211c3e389860a72fed93a54fda86c",
+          "workflowSHA": "01eabf92eff211c3e389860a72fed93a54fda86c",
+          "runID": "49788899725",
+          "number": 3,
+          "candidateVersion": "v1.16.14-rc.3",
+          "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
+          "status": "reserved"
         }
       }
     },
