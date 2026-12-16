@@ -1,8 +1,9 @@
 package v2routes
 
 import (
-	"github.com/NorskHelsenett/ror-api/internal/acl/aclservice"
 	"time"
+
+	"github.com/NorskHelsenett/ror-api/internal/acl/aclservice"
 
 	"github.com/NorskHelsenett/ror-api/internal/acl/aclsnapshot"
 	"github.com/NorskHelsenett/ror-api/internal/acl/aclstore"
@@ -101,10 +102,11 @@ func setupV2ResourcesRoute(v2 *gin.RouterGroup) {
 	resourceRoute.Use(resourceV2rorratelimiter.RateLimiter)
 	resourceRoute.GET("", resourcescontroller.GetResources())
 	resourceRoute.POST("", resourcescontroller.NewResource())
+	resourceRoute.PATCH("", resourcescontroller.PatchResource())
 	resourceRoute.GET("/hashes", resourcescontroller.GetResourceHashList())
 	resourceRoute.GET("/uid/:uid", resourcescontroller.GetResource())
 	resourceRoute.PUT("/uid/:uid", resourcescontroller.UpdateResource())
-	resourceRoute.PATCH("/uid/:uid", resourcescontroller.PatchResource())
+	resourceRoute.PATCH("/uid/:uid", resourcescontroller.PatchResourceByUID())
 	resourceRoute.DELETE("/uid/:uid", resourcescontroller.DeleteResource())
 	resourceRoute.HEAD("/uid/:uid", resourcescontroller.ExistsResources())
 }
