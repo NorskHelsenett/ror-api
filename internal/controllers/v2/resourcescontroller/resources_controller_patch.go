@@ -144,6 +144,10 @@ func PatchResourceByUID() gin.HandlerFunc {
 			return
 		}
 
+		if update.UID == "" {
+			update.UID = uid
+		}
+
 		//use the validator library to validate required fields
 		if validationErr := validate.Struct(&update); validationErr != nil {
 			_ = rortracer.SpanError(span, validationErr, "validation failed")
