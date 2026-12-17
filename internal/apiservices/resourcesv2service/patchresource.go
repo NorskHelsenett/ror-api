@@ -26,9 +26,11 @@ func PatchResource(ctx context.Context, uid string, partial *rorresources.Resour
 		_ = rortracer.SpanError(span, err, "invalid patch")
 		return patchResult(uid, http.StatusBadRequest, "400: "+err.Error())
 	}
-	if partial.UID != uid {
-		_ = rortracer.SpanErrorf(span, "patch uid does not match path uid")
-		return patchResult(uid, http.StatusBadRequest, "400: Patch uid does not match the requested uid")
+	if partial.UID != "" {
+		if partial.UID != uid {
+			_ = rortracer.SpanErrorf(span, "patch uid does not match path uid")
+			return patchResult(uid, http.StatusBadRequest, "400: Patch uid does not match the requested uid")
+		}
 	}
 
 	// Fetch existing resource to verify existence and perform access check
