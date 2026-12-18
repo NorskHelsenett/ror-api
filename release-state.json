@@ -1032,7 +1032,7 @@
           "number": 3,
           "candidateVersion": "v1.16.15-rc.3",
           "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
-          "status": "publishing",
+          "status": "published",
           "binding": {
             "image": {
               "archiveSha256": "sha256:014eb7d0ce36ba2aff9b704d1872444ea42d594bdd6b650737e00d80bd3d2dda",
