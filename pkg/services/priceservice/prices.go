@@ -7,8 +7,9 @@ import (
 )
 
 const (
-	PriceMemoryPrGiB = 59.50
-	PriceCpuPrCore   = 269.50
+	// unit prices pr month
+	PriceMemoryPrGiB = 62.94
+	PriceCpuPrCore   = 320.73
 )
 
 func CalculatePrice(cluster *rortypes.ResourceKubernetesCluster) float64 {
