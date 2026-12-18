@@ -1002,7 +1002,7 @@
       }
     },
     "v1.16.15": {
-      "next": 3,
+      "next": 4,
       "attempts": {
         "49784190666": {
           "targetVersion": "v1.16.15",
@@ -1021,6 +1021,16 @@
           "runID": "50260029959",
           "number": 2,
           "candidateVersion": "v1.16.15-rc.2",
+          "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
+          "status": "reserved"
+        },
+        "50307420359": {
+          "targetVersion": "v1.16.15",
+          "sourceSHA": "afda9af4373b1952c1b96c6e3aba5c22b9cac3a9",
+          "workflowSHA": "afda9af4373b1952c1b96c6e3aba5c22b9cac3a9",
+          "runID": "50307420359",
+          "number": 3,
+          "candidateVersion": "v1.16.15-rc.3",
           "harnessSHA": "31f6e26284819f63086e99e919f34d4419b5883f",
           "status": "reserved"
         }
